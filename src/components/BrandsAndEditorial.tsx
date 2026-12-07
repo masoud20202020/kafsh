@@ -6,6 +6,7 @@ interface BrandsAndEditorialProps {
   activeBrand: string | null;
   onSelectBrand: (brandName: string) => void;
   onExploreDesigners: () => void;
+  brands?: { nameFa: string; nameEn: string; origin: string }[];
 }
 
 const SERVICE_PILLARS = [
@@ -30,7 +31,9 @@ export function BrandsAndEditorial({
   activeBrand,
   onSelectBrand,
   onExploreDesigners,
+  brands,
 }: BrandsAndEditorialProps) {
+  const brandList = brands && brands.length > 0 ? brands : POPULAR_BRANDS;
   return (
     <>
       {/* Popular Partner Brands Strip */}
@@ -55,11 +58,11 @@ export function BrandsAndEditorial({
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            {POPULAR_BRANDS.map((brand) => {
+            {brandList.map((brand) => {
               const isSelected = activeBrand === brand.nameFa;
               return (
                 <button
-                  key={brand.nameEn}
+                  key={brand.nameEn || brand.nameFa}
                   type="button"
                   onClick={() => onSelectBrand(brand.nameFa)}
                   className={`p-5 sm:p-6 bg-white border text-center transition-colors cursor-pointer ${

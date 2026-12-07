@@ -29,6 +29,8 @@ import {
   toPersianDigits,
 } from '../data/catalog';
 import { SafeImage } from './SafeImage';
+import { api } from '../lib/api';
+import { useStore } from '../store/StoreContext';
 import { ProductCard } from './ProductCard';
 import { SizeGuideModal } from './SizeGuideModal';
 
@@ -102,6 +104,7 @@ export function ProductDetailPage({
     setShowReviewForm(false);
   }, [product]);
 
+  const { customer, notify, settings } = useStore();
   const specs = getResolvedSpecs(product);
   const isWishlisted = wishlist.includes(product.id);
   const ratingValue = product.rating ?? 4.7;
@@ -116,6 +119,12 @@ export function ProductDetailPage({
       return bScore - aScore;
     })
     .slice(0, 4);
+
+  const returnDays = settings?.returnWindowDays ?? 14;
+  const shippingCostLabel =
+    product.price >= (settings?.freeShippingThreshold ?? 2000000)
+      ? 'ارسال رایگان'
+      : `${formatToman(settings?.standardShippingCost ?? 95000)} تومان`;
 
   const handlePrimaryAdd = () => {
     onAddToCart(product, selectedSize, selectedColor);
@@ -138,41 +147,48 @@ export function ProductDetailPage({
     );
   };
 
-  const handleSubmitReview = (e: FormEvent) => {
+  const handleSubmitReview = async (e: FormEvent) => {
     e.preventDefault();
     if (!newReviewComment.trim()) return;
-    const entry: ProductReview = {
-      id: `rev-user-${Date.now()}`,
-      author: newReviewAuthor.trim() || 'کاربر دیجی‌استایل',
-      date: 'امروز',
-      rating: newReviewRating,
-      verifiedBuyer: true,
-      fit: newReviewFit,
-      title: newReviewTitle.trim() || 'تجربه خرید من',
-      comment: newReviewComment.trim(),
-      helpfulCount: 0,
-    };
-    setReviews((prev) => [entry, ...prev]);
-    setNewReviewAuthor('');
-    setNewReviewTitle('');
-    setNewReviewComment('');
-    setShowReviewForm(false);
-    onNotify('دیدگاه شما با موفقیت ثبت شد');
+    if (!customer) {
+      onNotify('برای ثبت دیدگاه ابتدا وارد حساب کاربری شوید.');
+      return;
+    }
+    try {
+      await api.post('/account/reviews', {
+        productId: product.id,
+        rating: newReviewRating,
+        title: newReviewTitle.trim() || 'تجربه خرید من',
+        comment: newReviewComment.trim(),
+        fit: newReviewFit,
+      });
+      setNewReviewAuthor('');
+      setNewReviewTitle('');
+      setNewReviewComment('');
+      setShowReviewForm(false);
+      notify('دیدگاه شما ثبت شد و پس از تأیید نمایش داده می‌شود.', 'success');
+    } catch (err) {
+      notify(err instanceof Error ? err.message : 'ثبت دیدگاه با خطا مواجه شد.', 'error');
+    }
   };
 
-  const handleSubmitQuestion = (e: FormEvent) => {
+  const handleSubmitQuestion = async (e: FormEvent) => {
     e.preventDefault();
     if (!newQuestionText.trim()) return;
-    const q: ProductQuestion = {
-      id: `q-user-${Date.now()}`,
-      author: 'کاربر دیجی‌استایل',
-      question: newQuestionText.trim(),
-      answer: 'پرسش شما ثبت شد؛ کارشناسان دیجی‌استایل به‌زودی پاسخ آن را منتشر می‌کنند.',
-      answeredBy: 'پشتیبانی دیجی‌استایل',
-    };
-    setQuestions((prev) => [q, ...prev]);
-    setNewQuestionText('');
-    onNotify('پرسش شما ثبت شد');
+    if (!customer) {
+      onNotify('برای ثبت پرسش ابتدا وارد حساب کاربری شوید.');
+      return;
+    }
+    try {
+      await api.post('/account/questions', {
+        productId: product.id,
+        question: newQuestionText.trim(),
+      });
+      setNewQuestionText('');
+      notify('پرسش شما ثبت شد؛ پس از پاسخ کارشناسان نمایش داده می‌شود.', 'success');
+    } catch (err) {
+      notify(err instanceof Error ? err.message : 'ثبت پرسش با خطا مواجه شد.', 'error');
+    }
   };
 
   return (
@@ -536,7 +552,11 @@ export function ProductDetailPage({
 
               <div className="p-4 flex items-center gap-2.5 text-[#333333]">
                 <Truck className="w-4 h-4 stroke-[1.7] text-[#111111] shrink-0" />
-                <span>موجود در انبار دیجی‌استایل · آماده ارسال سریع</span>
+                <span className="tabular-fa">
+                  {(product.remainingStock ?? 0) > 0
+                    ? `موجود در انبار · ارسال سریع · ${shippingCostLabel}`
+                    : 'ناموجود — برای اطلاع از شارژ موجودی وارد حساب کاربری شوید'}
+                </span>
               </div>
 
               <div className="p-4 flex items-center gap-2.5 text-[#333333]">
@@ -546,7 +566,9 @@ export function ProductDetailPage({
 
               <div className="p-4 flex items-center gap-2.5 text-[#333333]">
                 <RotateCcw className="w-4 h-4 stroke-[1.7] text-[#111111] shrink-0" />
-                <span>۱۴ روز مهلت تعویض سایز و بازگشت رایگان</span>
+                <span className="tabular-fa">
+                  {toPersianDigits(returnDays)} روز مهلت تعویض سایز و بازگشت کالا
+                </span>
               </div>
             </div>
           </div>

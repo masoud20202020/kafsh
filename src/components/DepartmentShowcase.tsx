@@ -5,10 +5,27 @@ import {
 } from '../data/catalog';
 import { SafeImage } from './SafeImage';
 
+export interface DepartmentShowcaseView {
+  department: DepartmentKey;
+  label: string;
+  bannerTitle: string;
+  bannerSubtitle: string;
+  bannerImage: string;
+  bannerPosition?: string;
+  subcategories: {
+    title: string;
+    subtitle: string;
+    image: string;
+    imagePosition?: string;
+    filterCategory: string;
+  }[];
+}
+
 interface DepartmentShowcaseProps {
   activeTab: DepartmentKey;
   onChangeTab: (dept: DepartmentKey) => void;
   onSelectCategory: (dept: DepartmentKey, category?: string) => void;
+  departments?: Partial<Record<DepartmentKey, DepartmentShowcaseView>>;
 }
 
 const TABS: { key: DepartmentKey; label: string }[] = [
@@ -22,8 +39,9 @@ export function DepartmentShowcase({
   activeTab,
   onChangeTab,
   onSelectCategory,
+  departments,
 }: DepartmentShowcaseProps) {
-  const current = DEPARTMENT_SHOWCASE[activeTab];
+  const current = departments?.[activeTab] || DEPARTMENT_SHOWCASE[activeTab];
 
   return (
     <section

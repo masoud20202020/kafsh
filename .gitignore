@@ -6,3 +6,10 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# local database + generated artifacts
+data/
+.tmp-*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

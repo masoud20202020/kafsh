@@ -1,30 +1,44 @@
 import { useState, useEffect } from 'react';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
 import { DepartmentKey, HERO_SLIDES, toPersianDigits } from '../data/catalog';
+
+export interface HeroSlideView {
+  id: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  ctaLabel: string;
+  image: string;
+  filterDepartment?: DepartmentKey | 'all' | 'sale' | 'designer';
+  theme?: 'light' | 'warm';
+}
 import { SafeImage } from './SafeImage';
 
 interface HeroSliderProps {
   onNavigateFilter: (dept: DepartmentKey | 'all' | 'sale' | 'designer') => void;
+  slides?: HeroSlideView[];
 }
 
-export function HeroSlider({ onNavigateFilter }: HeroSliderProps) {
+export function HeroSlider({ onNavigateFilter, slides }: HeroSliderProps) {
+  const list: HeroSlideView[] = slides && slides.length > 0 ? slides : HERO_SLIDES;
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+      setCurrentIndex((prev) => (prev + 1) % list.length);
     }, 6500);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [list.length]);
 
-  const current = HERO_SLIDES[currentIndex];
+  const safeIndex = currentIndex % list.length;
+  const current = list[safeIndex];
 
   const handlePrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+    setCurrentIndex((prev) => (prev - 1 + list.length) % list.length);
   };
 
   const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    setCurrentIndex((prev) => (prev + 1) % list.length);
   };
 
   return (
@@ -34,11 +48,11 @@ export function HeroSlider({ onNavigateFilter }: HeroSliderProps) {
       className="relative w-full bg-[#F5F4F2] overflow-hidden"
     >
       <div className="relative w-full min-h-[460px] sm:min-h-[540px] lg:h-[620px] xl:h-[660px]">
-        {HERO_SLIDES.map((slide, idx) => (
+        {list.map((slide, idx) => (
           <div
             key={slide.id}
             className={`absolute inset-0 transition-opacity duration-500 ease-out ${
-              idx === currentIndex
+              idx === safeIndex
                 ? 'opacity-100 pointer-events-auto'
                 : 'opacity-0 pointer-events-none'
             }`}
@@ -68,7 +82,9 @@ export function HeroSlider({ onNavigateFilter }: HeroSliderProps) {
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <button
                 type="button"
-                onClick={() => onNavigateFilter(current.filterDepartment || 'all')}
+                onClick={() =>
+                  onNavigateFilter((current.filterDepartment as DepartmentKey | 'all' | 'sale' | 'designer') || 'all')
+                }
                 className="px-7 py-3.5 bg-[#111111] text-white text-[14px] font-semibold hover:bg-[#F04D7D] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {current.ctaLabel}
@@ -90,10 +106,10 @@ export function HeroSlider({ onNavigateFilter }: HeroSliderProps) {
             {/* Slide Progress Indicators */}
             <div className="flex items-center gap-3">
               <span className="tabular-fa text-[12px] font-semibold text-[#111111]">
-                {toPersianDigits(currentIndex + 1)} / {toPersianDigits(HERO_SLIDES.length)}
+                {toPersianDigits(safeIndex + 1)} / {toPersianDigits(list.length)}
               </span>
               <div className="flex items-center gap-2">
-                {HERO_SLIDES.map((slide, idx) => (
+                {list.map((slide, idx) => (
                   <button
                     key={slide.id}
                     type="button"

@@ -7,19 +7,22 @@ import {
 import { Header } from './components/Header';
 import { HeroSlider } from './components/HeroSlider';
 import { ShegeftAvizSection } from './components/ShegeftAvizSection';
-import { DepartmentShowcase } from './components/DepartmentShowcase';
+import { DepartmentShowcase, DepartmentShowcaseView } from './components/DepartmentShowcase';
 import { CatalogSection, CatalogSort } from './components/CatalogSection';
 import { BrandsAndEditorial } from './components/BrandsAndEditorial';
 import { Footer } from './components/Footer';
 import { ProductDetailPage } from './components/ProductDetailPage';
-import { ProductsPage, ProductsFilterState } from './components/ProductsPage';
+import { ProductsFacets, ProductsPage, ProductsFilterState } from './components/ProductsPage';
 import { InfoPages, InfoPageKey } from './components/InfoPages';
 import { CartDrawer, CartItem } from './components/CartDrawer';
 import { SearchModal } from './components/SearchModal';
 import { LoginModal } from './components/LoginModal';
-
-const STORAGE_CART_KEY = 'digistyle_cart_v1';
-const STORAGE_WISHLIST_KEY = 'digistyle_wishlist_v1';
+import { AccountApp } from './account/AccountApp';
+import { AdminApp } from './admin/AdminApp';
+import { StoreProvider, useStore } from './store/StoreContext';
+import { ProductPageSkeleton } from './components/ProductPageSkeleton';
+import { toProduct, toProducts } from './lib/adapters';
+import { ApiProduct, api } from './lib/api';
 
 const INFO_PAGE_KEYS: InfoPageKey[] = [
   'contact',
@@ -30,11 +33,15 @@ const INFO_PAGE_KEYS: InfoPageKey[] = [
   'terms',
 ];
 
+type AccountSection = 'dashboard' | 'orders' | 'wishlist' | 'addresses' | 'profile';
+
 type AppRoute =
   | { view: 'home' }
   | { view: 'products' }
   | { view: 'product'; productId: string }
-  | { view: 'info'; page: InfoPageKey };
+  | { view: 'info'; page: InfoPageKey }
+  | { view: 'account'; section: AccountSection; orderId?: string }
+  | { view: 'admin'; section: string };
 
 const DEFAULT_PLP_FILTERS: ProductsFilterState = {
   department: 'all',
@@ -46,8 +53,36 @@ const DEFAULT_PLP_FILTERS: ProductsFilterState = {
   search: '',
 };
 
+const ACCOUNT_SECTIONS: AccountSection[] = ['dashboard', 'orders', 'wishlist', 'addresses', 'profile'];
+
+const ADMIN_SECTIONS = [
+  'dashboard',
+  'orders',
+  'products',
+  'categories',
+  'brands',
+  'customers',
+  'coupons',
+  'reviews',
+  'content',
+  'settings',
+  'admins',
+];
+
 function parseRouteFromHash(): AppRoute {
   const hash = window.location.hash;
+
+  const adminMatch = hash.match(/^#\/admin\/?([^/?#]*)/);
+  if (adminMatch) {
+    const section = adminMatch[1] && ADMIN_SECTIONS.includes(adminMatch[1]) ? adminMatch[1] : 'dashboard';
+    return { view: 'admin', section };
+  }
+
+  const accountMatch = hash.match(/^#\/account\/?([^/?#]*)/);
+  if (accountMatch) {
+    return { view: 'account', section: 'dashboard' };
+  }
+
   const prodMatch = hash.match(/^#\/product\/([^/?#]+)/);
   if (prodMatch) {
     return { view: 'product', productId: decodeURIComponent(prodMatch[1]) };
@@ -63,82 +98,53 @@ function parseRouteFromHash(): AppRoute {
 }
 
 export default function App() {
+  return (
+    <StoreProvider>
+      <Storefront />
+    </StoreProvider>
+  );
+}
+
+function Storefront() {
+  const store = useStore();
   const [route, setRoute] = useState<AppRoute>(() => parseRouteFromHash());
 
-  // Homepage showcase state
   const [activeDepartmentTab, setActiveDepartmentTab] = useState<DepartmentKey>('women');
   const [homeCatalogFilter, setHomeCatalogFilter] = useState<
     DepartmentKey | 'all' | 'sale' | 'designer'
   >('all');
   const [homeSortBy, setHomeSortBy] = useState<CatalogSort>('featured');
 
-  // Dedicated Products Listing Page (PLP) faceted filter state
   const [plpFilters, setPlpFilters] = useState<ProductsFilterState>(DEFAULT_PLP_FILTERS);
+  const [plpResults, setPlpResults] = useState<ApiProduct[]>([]);
+  const [plpMeta, setPlpMeta] = useState<{
+    total: number;
+    facets?: ProductsFacets;
+  }>({ total: 0 });
+  const [plpLoading, setPlpLoading] = useState(false);
 
   const [cartOpen, setCartOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
-  const [userName, setUserName] = useState<string | null>(null);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  const [cart, setCart] = useState<CartItem[]>(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_CART_KEY);
-      return saved ? (JSON.parse(saved) as CartItem[]) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [detailProduct, setDetailProduct] = useState<Product | null>(null);
+  const [detailApiProduct, setDetailApiProduct] = useState<ApiProduct | null>(null);
 
-  const [wishlist, setWishlist] = useState<string[]>(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_WISHLIST_KEY);
-      return saved ? (JSON.parse(saved) as string[]) : [];
-    } catch {
-      return [];
-    }
-  });
+  /* ------------------------------ routing ------------------------------ */
 
-  // Sync browser Back/Forward with hash routes
   useEffect(() => {
     const onHashChange = () => {
-      setRoute(parseRouteFromHash());
+      const next = parseRouteFromHash();
+      setRoute(next);
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [cart]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_WISHLIST_KEY, JSON.stringify(wishlist));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [wishlist]);
-
-  useEffect(() => {
-    if (!toastMessage) return;
-    const t = window.setTimeout(() => setToastMessage(null), 2600);
-    return () => window.clearTimeout(t);
-  }, [toastMessage]);
-
-  const showToast = (msg: string) => setToastMessage(msg);
-
-  const activeProduct = useMemo(
-    () =>
-      route.view === 'product'
-        ? PRODUCTS.find((p) => p.id === route.productId) || null
-        : null,
-    [route]
-  );
+  const navigate = (hash: string) => {
+    window.location.hash = hash;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const navigateHome = () => {
     setRoute({ view: 'home' });
@@ -150,26 +156,194 @@ export default function App() {
 
   const openProductsPage = (partial?: Partial<ProductsFilterState>) => {
     setPlpFilters({ ...DEFAULT_PLP_FILTERS, ...partial });
-    setRoute({ view: 'products' });
-    window.location.hash = '/products';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigate('/products');
   };
 
-  const openProductPage = (product: Product) => {
-    setRoute({ view: 'product', productId: product.id });
-    window.location.hash = `/product/${encodeURIComponent(product.id)}`;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const openProductPage = (product: Product | ApiProduct) => {
+    navigate(`/product/${encodeURIComponent(product.id)}`);
   };
 
-  const openInfoPage = (page: InfoPageKey) => {
-    setRoute({ view: 'info', page });
-    window.location.hash = `/${page}`;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const openInfoPage = (page: InfoPageKey) => navigate(`/${page}`);
+
+  const openAccount = (section: AccountSection = 'dashboard', orderId?: string) => {
+    if (!store.customer) {
+      setLoginOpen(true);
+      return;
+    }
+    navigate(`/account/${section}`);
   };
 
-  const handleSelectDepartment = (
-    dept: DepartmentKey | 'all' | 'sale' | 'designer'
-  ) => {
+  /* ---------------------------- PLP fetching --------------------------- */
+
+  useEffect(() => {
+    if (route.view !== 'products') return;
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      setPlpLoading(true);
+      try {
+        const res = await api.get<ApiProduct[]>('/products', {
+          department: plpFilters.department,
+          brands: plpFilters.brands.join(','),
+          categories: plpFilters.categories.join(','),
+          sizes: plpFilters.sizes.join(','),
+          onlyDiscounted: plpFilters.onlyDiscounted,
+          maxPrice: plpFilters.maxPrice < DEFAULT_PLP_FILTERS.maxPrice ? plpFilters.maxPrice : undefined,
+          search: plpFilters.search,
+          limit: 60,
+        });
+        if (cancelled) return;
+        setPlpResults(res.data);
+        setPlpMeta({ total: res.meta?.total ?? res.data.length, facets: res.meta?.facets as ProductsFacets });
+      } catch {
+        if (!cancelled) {
+          setPlpResults([]);
+          setPlpMeta({ total: 0 });
+        }
+      } finally {
+        if (!cancelled) setPlpLoading(false);
+      }
+    }, 220);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [
+    route.view,
+    plpFilters.department,
+    plpFilters.brands.join(','),
+    plpFilters.categories.join(','),
+    plpFilters.sizes.join(','),
+    plpFilters.onlyDiscounted,
+    plpFilters.maxPrice,
+    plpFilters.search,
+    store.products,
+  ]);
+
+  /* --------------------------- product detail -------------------------- */
+
+  useEffect(() => {
+    if (route.view !== 'product') {
+      setDetailProduct(null);
+      setDetailApiProduct(null);
+      return;
+    }
+    let cancelled = false;
+    const local = store.products.find((p) => p.id === route.productId);
+    if (local) {
+      setDetailProduct(toProduct(local));
+      setDetailApiProduct(local);
+    }
+    api
+      .get<ApiProduct>(`/products/${encodeURIComponent(route.productId)}`)
+      .then((res) => {
+        if (cancelled) return;
+        setDetailProduct(toProduct(res.data));
+        setDetailApiProduct(res.data);
+      })
+      .catch(() => {
+        /* keep the cached copy */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [route, store.products]);
+
+  /* --------------------------- cart mapping ---------------------------- */
+
+  const cartItems: CartItem[] = useMemo(
+    () =>
+      store.cart.map((line) => ({
+        key: line.key,
+        product: toProduct(line.product),
+        size: line.size,
+        color: line.color,
+        quantity: line.quantity,
+      })),
+    [store.cart]
+  );
+
+  /* ---------------------------- home sections -------------------------- */
+
+  const catalogProducts: Product[] = useMemo(() => {
+    if (!store.products.length) return PRODUCTS;
+    return toProducts(store.products);
+  }, [store.products]);
+
+  const shegeftProducts = useMemo(
+    () => catalogProducts.filter((p) => p.isShegeftAviz).slice(0, 8),
+    [catalogProducts]
+  );
+
+  const homeFilteredCatalog = useMemo(() => {
+    let list = [...catalogProducts];
+
+    if (homeCatalogFilter === 'sale') {
+      list = list.filter((p) => Boolean(p.discountPercent));
+    } else if (homeCatalogFilter === 'designer') {
+      list = list.filter((p) => Boolean(p.isDesigner));
+    } else if (homeCatalogFilter !== 'all') {
+      list = list.filter((p) => p.department === homeCatalogFilter);
+    }
+
+    if (homeSortBy === 'price-asc') {
+      list.sort((a, b) => a.price - b.price);
+    } else if (homeSortBy === 'discount') {
+      list.sort((a, b) => (b.discountPercent || 0) - (a.discountPercent || 0));
+    } else if (homeSortBy === 'newest') {
+      list.sort((a, b) => Number(Boolean(b.isNew)) - Number(Boolean(a.isNew)));
+    }
+
+    return list;
+  }, [catalogProducts, homeCatalogFilter, homeSortBy]);
+
+  const showcaseDepartments = useMemo<Partial<Record<DepartmentKey, DepartmentShowcaseView>>>(() => {
+    const result: Partial<Record<DepartmentKey, DepartmentShowcaseView>> = {};
+    (['women', 'men', 'kids', 'beauty'] as DepartmentKey[]).forEach((key) => {
+      const categories = store.categories.filter((c) => c.departmentId === key);
+      if (!categories.length) return;
+      result[key] = {
+        department: key,
+        label: key === 'women' ? 'زنانه' : key === 'men' ? 'مردانه' : key === 'kids' ? 'بچه‌گانه' : 'زیبایی و سلامت',
+        bannerTitle: categories[0]?.subtitle ? `کالکشن ${categories[0].title}` : 'کالکشن فصل جدید',
+        bannerSubtitle: 'انتخاب‌شده از میان برندهای منتخب دیجی‌استایل',
+        bannerImage: categories[0]?.image || '',
+        subcategories: categories.slice(0, 4).map((c) => ({
+          title: c.title,
+          subtitle: c.subtitle,
+          image: c.image,
+          imagePosition: c.imagePosition,
+          filterCategory: c.filterCategory,
+        })),
+      };
+    });
+    return result;
+  }, [store.categories]);
+
+  const headerMenus = useMemo(() => {
+    const list = store.departments || [];
+    if (!list.length) return undefined;
+    const menus: Record<
+      string,
+      {
+        label: string;
+        department: string;
+        columns: { heading: string; items: { label: string; query: string }[] }[];
+        featured: { title: string; subtitle: string; image: string; cta: string };
+      }
+    > = {};
+    list.forEach((dept) => {
+      if (!dept.megaMenu?.length) return;
+      menus[dept.id] = {
+        label: dept.nameFa,
+        department: dept.id,
+        columns: dept.megaMenu,
+        featured: dept.featured || { title: '', subtitle: '', image: '', cta: 'مشاهده همه' },
+      };
+    });
+    return Object.keys(menus).length ? menus : undefined;
+  }, [store.departments]);
+
+  const handleSelectDepartment = (dept: DepartmentKey | 'all' | 'sale' | 'designer') => {
     if (dept === 'all') {
       navigateHome();
       return;
@@ -192,109 +366,42 @@ export default function App() {
   };
 
   const handleSelectBrand = (brandName: string) => {
-    openProductsPage({
-      department: 'all',
-      brands: [brandName],
-    });
+    openProductsPage({ department: 'all', brands: [brandName] });
   };
 
   const handleSearchQuery = (query: string) => {
-    openProductsPage({
-      department: 'all',
-      search: query,
-    });
+    openProductsPage({ department: 'all', search: query });
   };
-
-  const handleToggleWishlist = (id: string) => {
-    setWishlist((prev) => {
-      const exists = prev.includes(id);
-      showToast(
-        exists ? 'از لیست علاقه‌مندی‌ها حذف شد' : 'به لیست علاقه‌مندی‌ها اضافه شد'
-      );
-      return exists ? prev.filter((item) => item !== id) : [...prev, id];
-    });
-  };
-
-  const handleAddToCart = (product: Product, size: string, color: string) => {
-    const key = `${product.id}-${size}-${color}`;
-    setCart((prev) => {
-      const existing = prev.find((item) => item.key === key);
-      if (existing) {
-        return prev.map((item) =>
-          item.key === key ? { ...item, quantity: item.quantity + 1 } : item
-        );
-      }
-      return [...prev, { key, product, size, color, quantity: 1 }];
-    });
-    showToast(`«${product.title}» به سبد خرید اضافه شد`);
-  };
-
-  const handleQuickAdd = (product: Product) => {
-    handleAddToCart(
-      product,
-      product.sizes[0] || 'تک سایز',
-      product.colors[0]?.name || ''
-    );
-  };
-
-  const handleUpdateQty = (key: string, delta: number) => {
-    setCart((prev) =>
-      prev
-        .map((item) =>
-          item.key === key
-            ? { ...item, quantity: item.quantity + delta }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
-  };
-
-  const handleRemoveCartItem = (key: string) => {
-    setCart((prev) => prev.filter((item) => item.key !== key));
-  };
-
-  const shegeftProducts = useMemo(
-    () => PRODUCTS.filter((p) => p.isShegeftAviz),
-    []
-  );
-
-  const homeFilteredCatalog = useMemo(() => {
-    let list = [...PRODUCTS];
-
-    if (homeCatalogFilter === 'sale') {
-      list = list.filter((p) => Boolean(p.discountPercent));
-    } else if (homeCatalogFilter === 'designer') {
-      list = list.filter((p) => Boolean(p.isDesigner));
-    } else if (homeCatalogFilter !== 'all') {
-      list = list.filter((p) => p.department === homeCatalogFilter);
-    }
-
-    if (homeSortBy === 'price-asc') {
-      list.sort((a, b) => a.price - b.price);
-    } else if (homeSortBy === 'discount') {
-      list.sort((a, b) => (b.discountPercent || 0) - (a.discountPercent || 0));
-    } else if (homeSortBy === 'newest') {
-      list.sort((a, b) => Number(Boolean(b.isNew)) - Number(Boolean(a.isNew)));
-    }
-
-    return list;
-  }, [homeCatalogFilter, homeSortBy]);
-
-  const totalCartItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   const headerActiveNav: DepartmentKey | 'all' | 'sale' | 'designer' =
     route.view === 'products'
       ? plpFilters.department
-      : route.view === 'product' && activeProduct
-      ? activeProduct.department
+      : route.view === 'product' && detailProduct
+      ? detailProduct.department
       : 'all';
+
+  const adminRoute = route.view === 'admin';
+
+  /* ------------------------------ admin -------------------------------- */
+
+  if (adminRoute) {
+    return (
+      <AdminApp
+        section={route.section}
+        onNavigate={(section) => navigate(`/admin/${section}`)}
+        onExit={() => navigateHome()}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#111111]">
       <Header
-        cartCount={totalCartItems}
-        isLoggedIn={Boolean(userName)}
-        userName={userName || undefined}
+        menus={headerMenus}
+        announcement={store.settings?.announcement}
+        cartCount={store.cartCount}
+        isLoggedIn={Boolean(store.customer)}
+        userName={store.customer?.fullName}
         activeNav={headerActiveNav}
         onSelectDepartment={handleSelectDepartment}
         onSelectInfoPage={openInfoPage}
@@ -306,21 +413,41 @@ export default function App() {
       />
 
       <main className="flex-1">
-        {route.view === 'product' && activeProduct ? (
+        {route.view === 'account' ? (
+          <AccountApp
+            section={route.section}
+            orderId={route.orderId}
+            onNavigate={(section) => navigate(`/account/${section}`)}
+            onBackHome={navigateHome}
+            onOpenProduct={openProductPage}
+          />
+        ) : route.view === 'product' ? (
+          detailProduct ? (
           <ProductDetailPage
-            product={activeProduct}
-            allProducts={PRODUCTS}
-            wishlist={wishlist}
+            product={detailProduct}
+            allProducts={catalogProducts}
+            wishlist={store.wishlist}
             onBackHome={navigateHome}
             onSelectDepartment={(dept) => handleSelectDepartment(dept)}
             onSelectBrand={handleSelectBrand}
             onSelectProduct={openProductPage}
-            onToggleWishlist={handleToggleWishlist}
-            onAddToCart={handleAddToCart}
-            onQuickAdd={handleQuickAdd}
+            onToggleWishlist={store.toggleWishlist}
+            onAddToCart={(product, size, color) => {
+              const apiProduct = store.productsById.get(product.id) || detailApiProduct;
+              if (apiProduct) store.addToCart(apiProduct, size, color);
+              else store.notify('اطلاعات این محصول در حال به‌روزرسانی است', 'error');
+            }}
+            onQuickAdd={(product) => {
+              const apiProduct = store.productsById.get(product.id) || detailApiProduct;
+              if (apiProduct)
+                store.addToCart(apiProduct, apiProduct.sizes[0] || 'تک‌سایز', apiProduct.colors[0]?.name || '');
+            }}
             onOpenCart={() => setCartOpen(true)}
-            onNotify={showToast}
+            onNotify={store.notify}
           />
+          ) : (
+            <ProductPageSkeleton />
+          )
         ) : route.view === 'info' ? (
           <InfoPages
             page={route.page}
@@ -328,83 +455,119 @@ export default function App() {
             onBackHome={navigateHome}
             onExploreProducts={() => openProductsPage()}
             onExploreDesigners={() => handleSelectDepartment('designer')}
-            onNotify={showToast}
+            onNotify={store.notify}
           />
         ) : route.view === 'products' ? (
           <ProductsPage
-            products={PRODUCTS}
+            products={toProducts(plpResults)}
+            facets={plpMeta.facets}
+            loading={plpLoading}
+            totalCount={plpMeta.total}
             filters={plpFilters}
-            wishlist={wishlist}
+            wishlist={store.wishlist}
             onChangeFilters={setPlpFilters}
             onResetFilters={() => setPlpFilters(DEFAULT_PLP_FILTERS)}
             onBackHome={navigateHome}
             onOpenProduct={openProductPage}
-            onToggleWishlist={handleToggleWishlist}
-            onQuickAdd={handleQuickAdd}
+            onToggleWishlist={store.toggleWishlist}
+            onQuickAdd={(product) => {
+              const apiProduct = store.productsById.get(product.id);
+              if (apiProduct)
+                store.addToCart(apiProduct, apiProduct.sizes[0] || 'تک‌سایز', apiProduct.colors[0]?.name || '');
+            }}
           />
         ) : (
           <>
-            <HeroSlider onNavigateFilter={handleSelectDepartment} />
-
-            <ShegeftAvizSection
-              products={shegeftProducts}
-              wishlist={wishlist}
-              onToggleWishlist={handleToggleWishlist}
-              onOpenProduct={openProductPage}
-              onQuickAdd={handleQuickAdd}
-              onViewAllSale={() => handleSelectDepartment('sale')}
+            <HeroSlider
+              onNavigateFilter={handleSelectDepartment}
+              slides={store.slides.map((slide) => ({
+                ...slide,
+                filterDepartment: slide.filterDepartment as DepartmentKey | 'all' | 'sale' | 'designer',
+              }))}
             />
 
-            <DepartmentShowcase
-              activeTab={activeDepartmentTab}
-              onChangeTab={setActiveDepartmentTab}
-              onSelectCategory={handleSelectSubcategory}
-            />
+            {store.catalogLoading && store.products.length === 0 ? (
+              <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 py-16 text-center text-[13px] text-[#777777]">
+                در حال دریافت محصولات از سرور…
+              </div>
+            ) : (
+              <>
+                <ShegeftAvizSection
+                  products={shegeftProducts}
+                  wishlist={store.wishlist}
+                  onToggleWishlist={store.toggleWishlist}
+                  onOpenProduct={openProductPage}
+                  onQuickAdd={(product) => {
+                    const apiProduct = store.productsById.get(product.id);
+                    if (apiProduct)
+                      store.addToCart(
+                        apiProduct,
+                        apiProduct.sizes[0] || 'تک‌سایز',
+                        apiProduct.colors[0]?.name || ''
+                      );
+                  }}
+                  onViewAllSale={() => handleSelectDepartment('sale')}
+                />
 
-            <CatalogSection
-              products={homeFilteredCatalog}
-              activeFilter={homeCatalogFilter}
-              activeBrand={null}
-              activeCategoryLabel={null}
-              searchQuery=""
-              sortBy={homeSortBy}
-              wishlist={wishlist}
-              onChangeFilter={setHomeCatalogFilter}
-              onChangeSort={setHomeSortBy}
-              onClearAllFilters={() => setHomeCatalogFilter('all')}
-              onToggleWishlist={handleToggleWishlist}
-              onOpenProduct={openProductPage}
-              onQuickAdd={handleQuickAdd}
-              onViewAllProducts={() => openProductsPage({ department: homeCatalogFilter })}
-            />
+                <DepartmentShowcase
+                  activeTab={activeDepartmentTab}
+                  onChangeTab={setActiveDepartmentTab}
+                  onSelectCategory={handleSelectSubcategory}
+                  departments={showcaseDepartments}
+                />
 
-            <BrandsAndEditorial
-              activeBrand={null}
-              onSelectBrand={handleSelectBrand}
-              onExploreDesigners={() => handleSelectDepartment('designer')}
-            />
+                <CatalogSection
+                  products={homeFilteredCatalog}
+                  activeFilter={homeCatalogFilter}
+                  activeBrand={null}
+                  activeCategoryLabel={null}
+                  searchQuery=""
+                  sortBy={homeSortBy}
+                  wishlist={store.wishlist}
+                  onChangeFilter={setHomeCatalogFilter}
+                  onChangeSort={setHomeSortBy}
+                  onClearAllFilters={() => setHomeCatalogFilter('all')}
+                  onToggleWishlist={store.toggleWishlist}
+                  onOpenProduct={openProductPage}
+                  onQuickAdd={(product) => {
+                    const apiProduct = store.productsById.get(product.id);
+                    if (apiProduct)
+                      store.addToCart(
+                        apiProduct,
+                        apiProduct.sizes[0] || 'تک‌سایز',
+                        apiProduct.colors[0]?.name || ''
+                      );
+                  }}
+                  onViewAllProducts={() => openProductsPage({ department: homeCatalogFilter })}
+                />
+
+                <BrandsAndEditorial
+                  activeBrand={null}
+                  onSelectBrand={handleSelectBrand}
+                  onExploreDesigners={() => handleSelectDepartment('designer')}
+                  brands={store.brands}
+                />
+              </>
+            )}
           </>
         )}
       </main>
 
-      <Footer
-        onSelectDepartment={handleSelectDepartment}
-        onSelectInfoPage={openInfoPage}
-      />
+      <Footer onSelectDepartment={handleSelectDepartment} onSelectInfoPage={openInfoPage} />
 
-      {/* Interactive Drawers & Modals */}
       <CartDrawer
         isOpen={cartOpen}
-        items={cart}
+        items={cartItems}
         onClose={() => setCartOpen(false)}
-        onUpdateQty={handleUpdateQty}
-        onRemoveItem={handleRemoveCartItem}
-        onClearCart={() => setCart([])}
+        onUpdateQty={store.updateQuantity}
+        onRemoveItem={store.removeFromCart}
+        onClearCart={store.clearCart}
+        onOrderPlaced={() => navigate('/account/orders')}
       />
 
       <SearchModal
         isOpen={searchOpen}
-        products={PRODUCTS}
+        products={catalogProducts}
         onClose={() => setSearchOpen(false)}
         onSelectProduct={openProductPage}
         onApplySearch={handleSearchQuery}
@@ -412,29 +575,32 @@ export default function App() {
 
       <LoginModal
         isOpen={loginOpen}
-        isLoggedIn={Boolean(userName)}
-        userName={userName || undefined}
         onClose={() => setLoginOpen(false)}
-        onLoginSuccess={(name) => {
-          setUserName(name);
-          showToast(`${name} عزیز، خوش آمدید`);
-        }}
-        onLogout={() => {
-          setUserName(null);
-          showToast('از حساب کاربری خارج شدید');
-        }}
+        onGoToAccount={() => navigate('/account/dashboard')}
       />
 
-      {/* Subtle Non-Intrusive Action Toast */}
-      {toastMessage && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-20 lg:bottom-6 right-6 z-50 bg-[#111111] text-white px-5 py-3 text-[13px] font-medium shadow-lg"
-        >
-          {toastMessage}
-        </div>
-      )}
+      {/* Toast stack */}
+      <div className="fixed bottom-20 lg:bottom-6 right-6 z-[60] flex flex-col gap-2 max-w-[320px]">
+        {store.toasts.map((toast) => (
+          <button
+            key={toast.id}
+            type="button"
+            onClick={() => store.dismissToast(toast.id)}
+            role="status"
+            aria-live="polite"
+            className={`text-right px-5 py-3 text-[13px] font-medium shadow-lg text-white ${
+              toast.tone === 'error'
+                ? 'bg-[#C0264E]'
+                : toast.tone === 'success'
+                ? 'bg-[#1F6B3B]'
+                : 'bg-[#111111]'
+            }`}
+          >
+            {toast.message}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
+

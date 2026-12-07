@@ -14,6 +14,9 @@ import { InfoPageKey } from './InfoPages';
 import { SafeImage } from './SafeImage';
 
 interface HeaderProps {
+  /** Dynamic mega menus/categories coming from the API (falls back to the static config). */
+  menus?: Record<string, { label: string; department: string; columns: { heading: string; items: { label: string; query: string }[] }[]; featured: { title: string; subtitle: string; image: string; cta: string } }>;
+  announcement?: string;
   cartCount: number;
   isLoggedIn: boolean;
   userName?: string;
@@ -44,6 +47,8 @@ const MOBILE_SUPPORT_LINKS: { key: InfoPageKey; label: string }[] = [
 ];
 
 export function Header({
+  menus,
+  announcement,
   cartCount,
   isLoggedIn,
   userName,
@@ -118,10 +123,16 @@ export function Header({
     setMobileMenuOpen(false);
   };
 
-  const currentMega = hoveredMenu ? MEGA_MENUS[hoveredMenu] : null;
+  const menuConfig = menus && Object.keys(menus).length ? menus : MEGA_MENUS;
+  const currentMega = hoveredMenu ? menuConfig[hoveredMenu] : null;
 
   return (
     <>
+      {announcement ? (
+        <div className="bg-[#111111] text-white text-center text-[11px] sm:text-[12px] py-2 px-4 tracking-wide">
+          {announcement}
+        </div>
+      ) : null}
       <header
         className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#EAEAEA]"
         onMouseLeave={scheduleClose}
@@ -292,7 +303,7 @@ export function Header({
                   <button
                     type="button"
                     onClick={() => {
-                      onSelectDepartment(currentMega.department);
+                      onSelectDepartment(currentMega.department as DepartmentKey | 'sale');
                       setHoveredMenu(null);
                     }}
                     className="inline-flex items-center gap-1 pt-2 text-[13px] font-semibold text-[#111111] hover:text-[#F04D7D] transition-colors cursor-pointer"
@@ -368,7 +379,7 @@ export function Header({
             {/* Primary Expandable Department Accordions */}
             <div className="divide-y divide-[#F0F0F0]">
               {(['women', 'men', 'kids', 'beauty'] as DepartmentKey[]).map((deptKey) => {
-                const config = MEGA_MENUS[deptKey];
+                const config = menuConfig[deptKey];
                 const isExpanded = expandedMobileDept === deptKey;
                 return (
                   <div key={deptKey} className="py-1">

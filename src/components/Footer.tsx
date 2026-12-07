@@ -1,5 +1,7 @@
 import { useState, FormEvent } from 'react';
 import { DepartmentKey } from '../data/catalog';
+import { api } from '../lib/api';
+import { useStore } from '../store/StoreContext';
 import { InfoPageKey } from './InfoPages';
 
 interface FooterProps {
@@ -10,12 +12,19 @@ interface FooterProps {
 export function Footer({ onSelectDepartment, onSelectInfoPage }: FooterProps) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const { settings, notify } = useStore();
 
-  const handleSubscribe = (e: FormEvent) => {
+  const handleSubscribe = async (e: FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail('');
+    try {
+      await api.post('/newsletter', { email });
+      setSubscribed(true);
+      setEmail('');
+      notify('ایمیل شما در خبرنامه ثبت شد', 'success');
+    } catch (err) {
+      notify(err instanceof Error ? err.message : 'ثبت ایمیل با خطا مواجه شد', 'error');
+    }
   };
 
   return (
@@ -167,7 +176,7 @@ export function Footer({ onSelectDepartment, onSelectInfoPage }: FooterProps) {
                   onClick={() => onSelectInfoPage('contact')}
                   className="hover:text-[#F04D7D] transition-colors cursor-pointer"
                 >
-                  تلفن پشتیبانی: ۶۱۹۳۰۳۰۰ - ۰۲۱
+                  تلفن پشتیبانی: {settings?.supportPhone || '۶۱۹۳۰۳۰۰ - ۰۲۱'}
                 </button>
               </li>
             </ul>
@@ -213,13 +222,22 @@ export function Footer({ onSelectDepartment, onSelectInfoPage }: FooterProps) {
               فروشگاه اینترنتی مد و لباس دیجی‌استایل
             </h4>
             <p className="text-[12px] text-[#777777] leading-[1.9]">
-              دیجی‌استایل مرجع تخصصی خرید آنلاین پوشاک زنانه، مردانه، بچه‌گانه، کیف و کفش چرم و محصولات اصیل زیبایی و سلامت از معتبرترین برندهای ایرانی و بین‌المللی است؛ همراه با ضمانت اصالت کالا و ۱۴ روز ضمانت بازگشت.
+              {settings?.aboutText ||
+                'دیجی‌استایل مرجع تخصصی خرید آنلاین پوشاک زنانه، مردانه، بچه‌گانه، کیف و کفش چرم و محصولات اصیل زیبایی و سلامت از معتبرترین برندهای ایرانی و بین‌المللی است؛ همراه با ضمانت اصالت کالا و ۱۴ روز ضمانت بازگشت.'}
             </p>
           </div>
 
-          <p className="text-[12px] text-[#888888] shrink-0">
-            © ۱۴۰۵ فروشگاه آنلاین دیجی‌استایل — تمامی حقوق محفوظ است.
-          </p>
+          <div className="shrink-0 text-right space-y-1.5">
+            <p className="text-[12px] text-[#888888]">
+              © ۱۴۰۵ فروشگاه آنلاین دیجی‌استایل — تمامی حقوق محفوظ است.
+            </p>
+            <a
+              href="#/admin"
+              className="inline-block text-[11px] text-[#555555] hover:text-[#111111] underline underline-offset-4"
+            >
+              ورود به پنل مدیریت
+            </a>
+          </div>
         </div>
       </div>
     </footer>

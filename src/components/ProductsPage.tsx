@@ -35,8 +35,19 @@ export interface ProductsFilterState {
   search: string;
 }
 
+export interface ProductsFacets {
+  brands: { id: string; name: string; count: number }[];
+  categories: { id: string; name: string; count: number }[];
+  sizes: { name: string; count: number }[];
+  priceRange?: { min: number; max: number };
+}
+
 interface ProductsPageProps {
   products: Product[];
+  facets?: ProductsFacets;
+  loading?: boolean;
+  totalCount?: number;
+  couponsTip?: string;
   filters: ProductsFilterState;
   wishlist: string[];
   onChangeFilters: (next: ProductsFilterState) => void;
@@ -69,6 +80,9 @@ const SORT_OPTIONS: { key: ProductsSortKey; label: string }[] = [
 
 export function ProductsPage({
   products,
+  facets,
+  loading = false,
+  totalCount,
   filters,
   wishlist,
   onChangeFilters,
@@ -96,20 +110,23 @@ export function ProductsPage({
   };
 
   // Derive available facet options from catalog
-  const allBrands = useMemo(
-    () => Array.from(new Set(products.map((p) => p.brand))),
-    [products]
-  );
+  const allBrands = useMemo(() => {
+    const fromProducts = products.map((p) => p.brand).filter(Boolean);
+    const fromFacets = (facets?.brands || []).map((b) => b.name).filter(Boolean);
+    return Array.from(new Set([...fromProducts, ...fromFacets]));
+  }, [products, facets]);
 
-  const allCategories = useMemo(
-    () => Array.from(new Set(products.map((p) => p.category))),
-    [products]
-  );
+  const allCategories = useMemo(() => {
+    const fromProducts = products.map((p) => p.category).filter(Boolean);
+    const fromFacets = (facets?.categories || []).map((c) => c.name).filter(Boolean);
+    return Array.from(new Set([...fromProducts, ...fromFacets]));
+  }, [products, facets]);
 
-  const allSizes = useMemo(
-    () => Array.from(new Set(products.flatMap((p) => p.sizes))).slice(0, 14),
-    [products]
-  );
+  const allSizes = useMemo(() => {
+    const fromProducts = products.flatMap((p) => p.sizes);
+    const fromFacets = (facets?.sizes || []).map((s) => s.name);
+    return Array.from(new Set([...fromProducts, ...fromFacets].filter(Boolean))).slice(0, 16);
+  }, [products, facets]);
 
   const filteredBrandsList = useMemo(() => {
     const q = brandSearch.trim().toLowerCase();
@@ -473,7 +490,7 @@ export function ProductsPage({
               {pageHeading}
             </h1>
             <p className="text-[13px] text-[#666666] mt-1 tabular-fa">
-              نمایش {toPersianDigits(filteredProducts.length)} کالا با ضمانت اصالت و ۱۴ روز بازگشت
+              نمایش {toPersianDigits(totalCount ?? filteredProducts.length)} کالا با ضمانت اصالت و ۱۴ روز بازگشت
             </p>
           </div>
 
@@ -614,7 +631,18 @@ export function ProductsPage({
             </div>
 
             {/* Product Grid or Clean Empty State */}
-            {filteredProducts.length === 0 ? (
+            {loading ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-3">
+                {Array.from({ length: 6 }).map((_, idx) => (
+                  <div key={idx} className="animate-pulse">
+                    <div className="aspect-[3/4] bg-[#F2F2F2]" />
+                    <div className="h-3 w-24 bg-[#EAEAEA] mt-4" />
+                    <div className="h-4 w-full bg-[#F2F2F2] mt-2" />
+                    <div className="h-4 w-2/3 bg-[#F2F2F2] mt-2" />
+                  </div>
+                ))}
+              </div>
+            ) : filteredProducts.length === 0 ? (
               <div className="py-20 px-6 text-center bg-[#FAFAFA] border border-[#EAEAEA]">
                 <p className="text-[17px] font-bold text-[#111111] mb-2">
                   کالایی با فیلترهای انتخاب‌شده پیدا نشد

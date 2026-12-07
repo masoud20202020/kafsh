@@ -1,3 +1,5 @@
+import { api } from '../lib/api';
+import { useStore } from '../store/StoreContext';
 import { useState, FormEvent, useMemo } from 'react';
 import {
   ChevronLeft,
@@ -200,26 +202,65 @@ export function InfoPages({
     });
   }, [faqQuery, faqCat]);
 
-  const handleContactSubmit = (e: FormEvent) => {
+  const { settings } = useStore();
+
+  const handleContactSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const ticket = `DS-${Math.floor(40000 + Math.random() * 59999)}`;
-    setSubmittedTicket(ticket);
-    setContactName('');
-    setContactPhone('');
-    setContactEmail('');
-    setContactOrderCode('');
-    setContactMessage('');
-    onNotify(`پیام شما با کد پیگیری ${toPersianDigits(ticket)} ثبت شد`);
+    try {
+      await api.post('/contact', {
+        name: contactName,
+        phone: contactPhone,
+        email: contactEmail,
+        subject: `${contactTopic}${contactOrderCode ? ` — سفارش ${contactOrderCode}` : ''}`,
+        message: contactMessage,
+      });
+      setSubmittedTicket(ticket);
+      setContactName('');
+      setContactPhone('');
+      setContactEmail('');
+      setContactOrderCode('');
+      setContactMessage('');
+      onNotify(`پیام شما با کد پیگیری ${toPersianDigits(ticket)} ثبت شد`);
+    } catch (err) {
+      onNotify(err instanceof Error ? err.message : 'ارسال پیام با خطا مواجه شد.');
+    }
   };
 
-  const handleLookupSubmit = (e: FormEvent) => {
+  const [lookupError, setLookupError] = useState<string | null>(null);
+  const [lookupLoading, setLookupLoading] = useState(false);
+
+  const handleLookupSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!lookupCode.trim()) return;
-    setLookupResult({
-      code: lookupCode.trim().toUpperCase(),
-      status: 'تحویل داده‌شده — واجد شرایط ثبت درخواست تعویض یا بازگشت رایگان',
-      eligibleDays: 11,
-    });
+    setLookupLoading(true);
+    setLookupError(null);
+    try {
+      const res = await api.get<{
+        orderNo: string;
+        status: string;
+        deliveredAt?: string | null;
+        paymentStatus: string;
+      }>(`/orders/${encodeURIComponent(lookupCode.trim())}`);
+      const delivered = res.data.status === 'delivered';
+      const daysSince = res.data.deliveredAt
+        ? Math.floor((Date.now() - new Date(res.data.deliveredAt).getTime()) / 86400000)
+        : 0;
+      const window = settings?.returnWindowDays ?? 14;
+      const eligibleDays = Math.max(0, window - daysSince);
+      setLookupResult({
+        code: res.data.orderNo,
+        status: delivered
+          ? `تحویل داده‌شده — ${eligibleDays > 0 ? 'واجد شرایط ثبت درخواست تعویض یا بازگشت' : 'مهلت بازگشت به پایان رسیده است'}`
+          : `وضعیت فعلی سفارش: ${res.data.status}`,
+        eligibleDays,
+      });
+    } catch (err) {
+      setLookupResult(null);
+      setLookupError(err instanceof Error ? err.message : 'سفارش با این کد پیدا نشد.');
+    } finally {
+      setLookupLoading(false);
+    }
   };
 
   return (
@@ -285,7 +326,7 @@ export function InfoPages({
               <div className="mt-6 pt-5 border-t border-[#E6E6E6] space-y-2 text-[12px] text-[#555555]">
                 <p className="font-bold text-[#111111]">پشتیبانی ۲۴ ساعته</p>
                 <p className="tabular-fa font-semibold text-[#111111]" dir="ltr">
-                  ۰۲۱ - ۶۱۹۳۰۳۰۰
+                  {settings?.supportPhone || '۰۲۱ - ۶۱۹۳۰۳۰۰'}
                 </p>
                 <p>هفت روز هفته پاسخ‌گوی شما هستیم.</p>
               </div>
@@ -315,7 +356,7 @@ export function InfoPages({
                     <Phone className="w-5 h-5 text-[#111111] stroke-[1.6]" />
                     <h2 className="text-[13px] font-bold text-[#111111]">تلفن پشتیبانی</h2>
                     <p className="text-[14px] font-semibold text-[#111111] tabular-fa" dir="ltr">
-                      ۰۲۱ - ۶۱۹۳۰۳۰۰
+                      {settings?.supportPhone || '۰۲۱ - ۶۱۹۳۰۳۰۰'}
                     </p>
                   </div>
                   <div className="p-5 border border-[#EAEAEA] space-y-2">
@@ -327,14 +368,14 @@ export function InfoPages({
                     <Mail className="w-5 h-5 text-[#111111] stroke-[1.6]" />
                     <h2 className="text-[13px] font-bold text-[#111111]">پست الکترونیک</h2>
                     <p className="font-latin text-[13px] text-[#444444]" dir="ltr">
-                      info@digistyle.com
+                      {settings?.supportEmail || 'info@digistyle.com'}
                     </p>
                   </div>
                   <div className="p-5 border border-[#EAEAEA] space-y-2">
                     <MapPin className="w-5 h-5 text-[#111111] stroke-[1.6]" />
                     <h2 className="text-[13px] font-bold text-[#111111]">دفتر مرکزی</h2>
                     <p className="text-[13px] text-[#555555]">
-                      تهران، خیابان گاندی جنوبی، نبش خیابان ۲۱
+                      {settings?.address || 'تهران، خیابان گاندی جنوبی، نبش خیابان ۲۱'}
                     </p>
                   </div>
                 </div>
@@ -712,6 +753,11 @@ export function InfoPages({
                     </button>
                   </form>
 
+                  {lookupError && (
+                    <p className="text-[12px] text-[#C0264E] bg-[#FDF2F5] border border-[#F5D9E1] p-3 leading-relaxed">
+                      {lookupError}
+                    </p>
+                  )}
                   {lookupResult && (
                     <div className="p-5 bg-white border border-[#E2E2E2] space-y-2 text-[13px] tabular-fa">
                       <p className="font-bold text-[#111111]">

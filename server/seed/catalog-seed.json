@@ -1,0 +1,1456 @@
+{
+  "departments": [
+    {
+      "id": "women",
+      "nameFa": "زنانه",
+      "nameEn": "WOMEN",
+      "bannerTitle": "استایل زنانه فصل جدید",
+      "bannerSubtitle": "پالتوهای فوتر، ترنچ‌کت‌های کلاسیک و کیف‌های چرم دست‌دوز",
+      "bannerImage": "/src/assets/images/hero_autumn_editorial_1796599824145.jpg"
+    },
+    {
+      "id": "men",
+      "nameFa": "مردانه",
+      "nameEn": "MEN",
+      "bannerTitle": "کالکشن رسمی و اسمارت کژوال مردانه",
+      "bannerSubtitle": "پالتوهای پشمی، کفش‌های رانینگ آدیداس و اکسسوری‌های ماندگار",
+      "bannerImage": "/src/assets/images/hero_mens_collection_1796599826527.jpg"
+    },
+    {
+      "id": "kids",
+      "nameFa": "بچه‌گانه",
+      "nameEn": "KIDS",
+      "bannerTitle": "پوشاک و کفش راحت بچه‌گانه",
+      "bannerSubtitle": "پارچه‌های نخی لطیف و کفش‌های ارگونومیک برای کودک و نوجوان",
+      "bannerImage": "/src/assets/images/product_minimal_sneakers_1796599829897.jpg"
+    },
+    {
+      "id": "beauty",
+      "nameFa": "زیبایی و سلامت",
+      "nameEn": "BEAUTY",
+      "bannerTitle": "دنیای اصیل عطر و مراقبت از پوست",
+      "bannerSubtitle": "سرم‌های تخصصی و ادو پرفیوم‌های منتخب با ضمانت اصالت دیجی‌استایل",
+      "bannerImage": "/src/assets/images/product_luxury_perfume_1796599831118.jpg"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat_women_1",
+      "departmentId": "women",
+      "title": "پالتو و بارانی",
+      "subtitle": "ترنچ‌کت و فوتر پاییزی",
+      "image": "/src/assets/images/product_trench_coat_1796599828272.jpg",
+      "imagePosition": "object-top",
+      "filterCategory": "پالتو و بارانی"
+    },
+    {
+      "id": "cat_women_2",
+      "departmentId": "women",
+      "title": "کیف زنانه",
+      "subtitle": "دستی، دوشی و روزمره",
+      "image": "/src/assets/images/product_leather_bag_1796599827558.jpg",
+      "imagePosition": "object-center",
+      "filterCategory": "کیف زنانه"
+    },
+    {
+      "id": "cat_women_3",
+      "departmentId": "women",
+      "title": "کفش و کتانی",
+      "subtitle": "رانینگ آدیداس و روزمره",
+      "image": "/src/assets/images/ultraboost_coldrdy_main_1796600589422.jpg",
+      "imagePosition": "object-center",
+      "filterCategory": "کفش و کتانی"
+    },
+    {
+      "id": "cat_women_4",
+      "departmentId": "women",
+      "title": "عطر و مراقبت پوست",
+      "subtitle": "رایحه‌های گرم و مراقبت پوست",
+      "image": "/src/assets/images/product_luxury_perfume_1796599831118.jpg",
+      "imagePosition": "object-center",
+      "filterCategory": "عطر و مراقبت پوست"
+    },
+    {
+      "id": "cat_men_5",
+      "departmentId": "men",
+      "title": "پالتو و کت مردانه",
+      "subtitle": "برش‌های استاندارد رسمی",
+      "image": "/src/assets/images/hero_mens_collection_1796599826527.jpg",
+      "imagePosition": "object-[24%_15%]",
+      "filterCategory": "پالتو و کت مردانه"
+    },
+    {
+      "id": "cat_men_6",
+      "departmentId": "men",
+      "title": "کفش و کتانی",
+      "subtitle": "آدیداس Ultraboost و چرم",
+      "image": "/src/assets/images/ultraboost_coldrdy_main_1796600589422.jpg",
+      "imagePosition": "object-center",
+      "filterCategory": "کفش و کتانی"
+    },
+    {
+      "id": "cat_men_7",
+      "departmentId": "men",
+      "title": "کیف و اکسسوری مردانه",
+      "subtitle": "چرم مشهد و نوین چرم",
+      "image": "/src/assets/images/product_leather_bag_1796599827558.jpg",
+      "imagePosition": "object-center",
+      "filterCategory": "کیف و اکسسوری مردانه"
+    },
+    {
+      "id": "cat_men_8",
+      "departmentId": "men",
+      "title": "عطر و مراقبت پوست",
+      "subtitle": "نت‌های چوبی و کهربا",
+      "image": "/src/assets/images/product_luxury_perfume_1796599831118.jpg",
+      "imagePosition": "object-[30%_50%]",
+      "filterCategory": "عطر و مراقبت پوست"
+    },
+    {
+      "id": "cat_kids_9",
+      "departmentId": "kids",
+      "title": "پوشاک بچه‌گانه",
+      "subtitle": "الیاف طبیعی و سبک",
+      "image": "/src/assets/images/product_trench_coat_1796599828272.jpg",
+      "imagePosition": "object-[50%_28%]",
+      "filterCategory": "پوشاک بچه‌گانه"
+    },
+    {
+      "id": "cat_kids_10",
+      "departmentId": "kids",
+      "title": "کفش بچه‌گانه",
+      "subtitle": "ضدلغزش و تنفس‌پذیر",
+      "image": "/src/assets/images/product_minimal_sneakers_1796599829897.jpg",
+      "imagePosition": "object-center",
+      "filterCategory": "کفش بچه‌گانه"
+    },
+    {
+      "id": "cat_kids_11",
+      "departmentId": "kids",
+      "title": "کیف زنانه",
+      "subtitle": "سبک و بادوام",
+      "image": "/src/assets/images/product_leather_bag_1796599827558.jpg",
+      "imagePosition": "object-center",
+      "filterCategory": "کیف زنانه"
+    },
+    {
+      "id": "cat_kids_12",
+      "departmentId": "kids",
+      "title": "مراقبت پوست",
+      "subtitle": "محصولات ملایم و ضدحساسیت",
+      "image": "/src/assets/images/product_luxury_perfume_1796599831118.jpg",
+      "imagePosition": "object-right",
+      "filterCategory": "مراقبت پوست"
+    },
+    {
+      "id": "cat_beauty_13",
+      "departmentId": "beauty",
+      "title": "عطر و مراقبت پوست",
+      "subtitle": "رایحه‌های گرم و پاییزی",
+      "image": "/src/assets/images/product_luxury_perfume_1796599831118.jpg",
+      "imagePosition": "object-[25%_55%]",
+      "filterCategory": "عطر و مراقبت پوست"
+    },
+    {
+      "id": "cat_beauty_14",
+      "departmentId": "beauty",
+      "title": "مراقبت پوست",
+      "subtitle": "آبرسان و شفاف‌کننده",
+      "image": "/src/assets/images/product_luxury_perfume_1796599831118.jpg",
+      "imagePosition": "object-[78%_55%]",
+      "filterCategory": "مراقبت پوست"
+    },
+    {
+      "id": "cat_beauty_15",
+      "departmentId": "beauty",
+      "title": "کیف زنانه",
+      "subtitle": "چرم طبیعی و نظم‌دهنده",
+      "image": "/src/assets/images/product_leather_bag_1796599827558.jpg",
+      "imagePosition": "object-center",
+      "filterCategory": "کیف زنانه"
+    },
+    {
+      "id": "cat_beauty_16",
+      "departmentId": "beauty",
+      "title": "پالتو و بارانی",
+      "subtitle": "بسته‌بندی شیک و آماده هدیه",
+      "image": "/src/assets/images/hero_autumn_editorial_1796599824145.jpg",
+      "imagePosition": "object-[28%_22%]",
+      "filterCategory": "پالتو و بارانی"
+    }
+  ],
+  "brands": [
+    {
+      "id": "adidas",
+      "nameFa": "آدیداس",
+      "nameEn": "ADIDAS",
+      "origin": "آلمان",
+      "isFeatured": true,
+      "description": "آدیداس — برند منتخب دیجی‌استایل",
+      "logo": ""
+    },
+    {
+      "id": "mashad-leather",
+      "nameFa": "چرم مشهد",
+      "nameEn": "MASHAD LEATHER",
+      "origin": "ایرانی",
+      "isFeatured": true,
+      "description": "چرم مشهد — برند منتخب دیجی‌استایل",
+      "logo": ""
+    },
+    {
+      "id": "sarak",
+      "nameFa": "سارک",
+      "nameEn": "SARAK",
+      "origin": "ایرانی",
+      "isFeatured": true,
+      "description": "سارک — برند منتخب دیجی‌استایل",
+      "logo": ""
+    },
+    {
+      "id": "dorsa",
+      "nameFa": "درسا",
+      "nameEn": "DORSA",
+      "origin": "ایرانی",
+      "isFeatured": true,
+      "description": "درسا — برند منتخب دیجی‌استایل",
+      "logo": ""
+    },
+    {
+      "id": "joooty-jeans",
+      "nameFa": "جوتی جینز",
+      "nameEn": "JOOOTY JEANS",
+      "origin": "بین‌المللی",
+      "isFeatured": true,
+      "description": "جوتی جینز — برند منتخب دیجی‌استایل",
+      "logo": ""
+    },
+    {
+      "id": "body-spinner",
+      "nameFa": "بادی اسپینر",
+      "nameEn": "BODY SPINNER",
+      "origin": "ایرانی",
+      "isFeatured": true,
+      "description": "بادی اسپینر — برند منتخب دیجی‌استایل",
+      "logo": ""
+    },
+    {
+      "id": "novin-leather",
+      "nameFa": "نوین چرم",
+      "nameEn": "NOVIN LEATHER",
+      "origin": "ایرانی",
+      "isFeatured": true,
+      "description": "نوین چرم — برند منتخب دیجی‌استایل",
+      "logo": ""
+    },
+    {
+      "id": "aura-cosmetics",
+      "nameFa": "اورا کازمتیکس",
+      "nameEn": "AURA COSMETICS",
+      "origin": "بین‌المللی",
+      "isFeatured": true,
+      "description": "اورا کازمتیکس — برند منتخب دیجی‌استایل",
+      "logo": ""
+    },
+    {
+      "id": "maral-leather",
+      "nameFa": "مارال چرم",
+      "nameEn": "MARAL LEATHER",
+      "origin": "ایرانی",
+      "isFeatured": false,
+      "description": "مارال چرم — برند منتخب دیجی‌استایل",
+      "logo": ""
+    }
+  ],
+  "products": [
+    {
+      "id": "23316217",
+      "sku": "DS-23316217",
+      "slug": "23316217",
+      "title": "کفش رانینگ زنانه و مردانه آدیداس مدل Ultraboost COLD.RDY Lab",
+      "brandId": "adidas",
+      "departmentId": "men",
+      "categoryId": "cat_men_6",
+      "price": 11850000,
+      "originalPrice": 14900000,
+      "discountPercent": 20,
+      "image": "/src/assets/images/ultraboost_coldrdy_main_1796600589422.jpg",
+      "imagePosition": "object-center",
+      "gallery": [
+        "/src/assets/images/ultraboost_coldrdy_main_1796600589422.jpg",
+        "/src/assets/images/ultraboost_coldrdy_detail_1796600590566.jpg"
+      ],
+      "colors": [
+        {
+          "name": "مشکی گرافیتی",
+          "hex": "#232426"
+        },
+        {
+          "name": "ذغالی دودی",
+          "hex": "#494C50"
+        }
+      ],
+      "sizes": [
+        "۳۸",
+        "۳۹",
+        "۴۰",
+        "۴۱",
+        "۴۲",
+        "۴۳",
+        "۴۴"
+      ],
+      "sizeChartType": "shoes",
+      "isShegeftAviz": true,
+      "isNew": true,
+      "isDesigner": false,
+      "remainingStock": 4,
+      "seller": "دیجی‌استایل",
+      "rating": 4.8,
+      "fitMatchPercent": 86,
+      "description": "کفش رانینگ تخصصی آدیداس مدل Ultraboost COLD.RDY Lab طراحی‌شده برای دویدن و پیاده‌روی در هوای سرد و بارانی. رویه عایق حرارتی COLD.RDY همراه با بافت متراکم آب‌گریز، پا را گرم و خشک نگه می‌دارد و لایه میانی Boost بازگشت انرژی فوق‌العاده‌ای در هر گام ایجاد می‌کند. زیره Continental WinterGrip نیز چسبندگی ایمن روی سطوح خیس و لغزنده را تضمین می‌کند.",
+      "material": "رویه بافت فنی عایق COLD.RDY ضدآب، لایه میانی فوم Boost، زیره لاستیک Continental",
+      "specs": [
+        {
+          "label": "برند",
+          "value": "آدیداس (adidas)"
+        },
+        {
+          "label": "مدل",
+          "value": "Ultraboost COLD.RDY Lab"
+        },
+        {
+          "label": "جنسیت",
+          "value": "زنانه و مردانه (Unisex)"
+        },
+        {
+          "label": "تکنولوژی رویه",
+          "value": "COLD.RDY عایق حرارتی و آب‌گریز"
+        },
+        {
+          "label": "تکنولوژی لایه میانی",
+          "value": "BOOST با بازگشت انرژی بالا"
+        },
+        {
+          "label": "جنس زیره",
+          "value": "لاستیک Continental™ WinterGrip ضدلغزش"
+        },
+        {
+          "label": "نحوه بسته شدن",
+          "value": "بندی با جزئیات بازتابنده نور (Reflective)"
+        },
+        {
+          "label": "مناسب برای",
+          "value": "دویدن، پیاده‌روی طولانی و استفاده روزمره پاییز و زمستان"
+        },
+        {
+          "label": "کشور مبدأ برند",
+          "value": "آلمان"
+        }
+      ],
+      "careInstructions": [
+        "با دستمال مرطوب و شوینده ملایم تمیز شود؛ از شستشو در ماشین لباسشویی خودداری کنید.",
+        "در دمای محیط و دور از تابش مستقیم آفتاب یا بخاری خشک شود."
+      ],
+      "reviews": [
+        {
+          "id": "rev-ub-1",
+          "author": "آرش محمدی",
+          "rating": 5,
+          "title": "راحتی بی‌نظیر در هوای سرد و بارانی",
+          "comment": "کفی بوست فوق‌العاده نرمه و اصلاً فشار به پاشنه نمیاره. توی روز بارانی امتحان کردم، نه آب نفوذ کرد نه روی سنگفرش لیز خورد. بسته‌بندی دیجی‌استایل و اصالت کالا هم کاملاً تأیید شد.",
+          "fit": "متناسب با سایز",
+          "verifiedBuyer": true,
+          "helpfulCount": 18,
+          "date": "۱۲ آذر ۱۴۰۵"
+        },
+        {
+          "id": "rev-ub-2",
+          "author": "مهسا کریمی",
+          "rating": 5,
+          "title": "دقیقاً مطابق عکس و بسیار سبک",
+          "comment": "سایز ۳۹ سفارش دادم و دقیقاً اندازه بود. نسبت به کفش‌های زمستانی خیلی سبک‌تره و فرم بسیار شیکی روی پا داره.",
+          "fit": "متناسب با سایز",
+          "verifiedBuyer": true,
+          "helpfulCount": 11,
+          "date": "۴ آذر ۱۴۰۵"
+        },
+        {
+          "id": "rev-ub-3",
+          "author": "سهراب نادری",
+          "rating": 4,
+          "title": "اگر جوراب ضخیم می‌پوشید نیم سایز بزرگ‌تر بگیرید",
+          "comment": "کیفیت دوخت و زیره کانتیننتال عالیه. چون بافت رویه کمی متراکم‌تر از مدل‌های تابستانیه، اگر با جوراب ورزشی ضخیم استفاده می‌کنید یک سایز آزادتر راحت‌تره.",
+          "fit": "کوچک‌تر از استاندارد",
+          "verifiedBuyer": true,
+          "helpfulCount": 9,
+          "date": "۲۵ آبان ۱۴۰۵"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q-ub-1",
+          "author": "پویا شریفی",
+          "question": "آیا این مدل کاملاً ضدآب است یا فقط در برابر نم باران مقاوم است؟",
+          "answer": "رویه این کفش دارای پوشش آب‌گریز (Water-Repellent) و فناوری عایق حرارتی COLD.RDY است که در برابر باران سبک، برف و رطوبت خیابان مقاومت بسیار خوبی دارد، اما برای غوطه‌وری کامل در آب طراحی نشده است.",
+          "answeredBy": "کارشناس تخصصی دیجی‌استایل"
+        },
+        {
+          "id": "q-ub-2",
+          "author": "نگار تهرانی",
+          "question": "قالب این مدل برای خانم‌ها هم مناسب است؟",
+          "answer": "بله، طراحی این مدل یونی‌سکس (زنانه و مردانه) است و بر اساس طول پا در جدول راهنمای سایز می‌توانید دقیق‌ترین اندازه را انتخاب کنید.",
+          "answeredBy": "کارشناس تخصصی دیجی‌استایل"
+        }
+      ],
+      "soldCount": 76,
+      "viewCount": 900
+    },
+    {
+      "id": "ds-101",
+      "sku": "DS-1014820",
+      "slug": "ds-101",
+      "title": "ترنچ‌کت کمربنددار کلاسیک زنانه مدل ساهارا",
+      "brandId": "sarak",
+      "departmentId": "women",
+      "categoryId": "cat_women_1",
+      "price": 4680000,
+      "originalPrice": 6450000,
+      "discountPercent": 27,
+      "image": "/src/assets/images/product_trench_coat_1796599828272.jpg",
+      "imagePosition": "object-top",
+      "gallery": [
+        "/src/assets/images/product_trench_coat_1796599828272.jpg",
+        "/src/assets/images/hero_autumn_editorial_1796599824145.jpg"
+      ],
+      "colors": [
+        {
+          "name": "بژ شنی",
+          "hex": "#D6C6B2"
+        },
+        {
+          "name": "خاکی روشن",
+          "hex": "#A99C8A"
+        },
+        {
+          "name": "سرمه‌ای تیره",
+          "hex": "#1F2633"
+        }
+      ],
+      "sizes": [
+        "۳۶",
+        "۳۸",
+        "۴۰",
+        "۴۲"
+      ],
+      "sizeChartType": "apparel",
+      "isShegeftAviz": true,
+      "isNew": true,
+      "isDesigner": true,
+      "remainingStock": 4,
+      "seller": "فروشگاه رسمی سارک",
+      "rating": 4.7,
+      "fitMatchPercent": 91,
+      "description": "ترنچ‌کت دو ردیفه دکمه با برش کلاسیک و پارچه گاباردین ضدآب سبک، مناسب برای استایل روزمره و رسمی در فصل پاییز و بهار.",
+      "material": "۶۸٪ پنبه گاباردین، ۳۲٪ پلی‌استر مقاوم در برابر باد",
+      "specs": [
+        {
+          "label": "برند",
+          "value": "سارک (SARAK)"
+        },
+        {
+          "label": "دسته‌بندی",
+          "value": "پالتو و بارانی"
+        },
+        {
+          "label": "جنس و متریال",
+          "value": "۶۸٪ پنبه گاباردین، ۳۲٪ پلی‌استر مقاوم در برابر باد"
+        },
+        {
+          "label": "رنگ‌بندی موجود",
+          "value": "بژ شنی، خاکی روشن، سرمه‌ای تیره"
+        },
+        {
+          "label": "سایزبندی",
+          "value": "۳۶ / ۳۸ / ۴۰ / ۴۲"
+        },
+        {
+          "label": "فصل مناسب",
+          "value": "پاییز، زمستان و چهارفصل"
+        },
+        {
+          "label": "تضمین اصالت",
+          "value": "ضمانت اصالت و سلامت فیزیکی دیجی‌استایل"
+        }
+      ],
+      "careInstructions": [],
+      "reviews": [],
+      "questions": [],
+      "soldCount": 62,
+      "viewCount": 300
+    },
+    {
+      "id": "ds-102",
+      "sku": "DS-1029301",
+      "slug": "ds-102",
+      "title": "کیف دستی و دوشی چرم طبیعی گاوی مدل میلان",
+      "brandId": "mashad-leather",
+      "departmentId": "women",
+      "categoryId": "cat_women_2",
+      "price": 5290000,
+      "originalPrice": 7550000,
+      "discountPercent": 30,
+      "image": "/src/assets/images/product_leather_bag_1796599827558.jpg",
+      "imagePosition": "object-center",
+      "gallery": [
+        "/src/assets/images/product_leather_bag_1796599827558.jpg"
+      ],
+      "colors": [
+        {
+          "name": "عسلی کنیاکی",
+          "hex": "#9D5325"
+        },
+        {
+          "name": "مشکی مات",
+          "hex": "#1C1C1C"
+        },
+        {
+          "name": "قهوه‌ای اسپرسو",
+          "hex": "#4B3022"
+        }
+      ],
+      "sizes": [
+        "تک سایز"
+      ],
+      "sizeChartType": "onesize",
+      "isShegeftAviz": true,
+      "isNew": false,
+      "isDesigner": true,
+      "remainingStock": 3,
+      "seller": "فروشگاه رسمی چرم مشهد",
+      "rating": 4.9,
+      "fitMatchPercent": 95,
+      "description": "کیف ساختاریافته از چرم طبیعی فلوتر با یراق‌آلات برنجی برس‌خورده، دارای فضای داخلی مجزا برای لپ‌تاپ ۱۳ اینچ و لوازم روزمره.",
+      "material": "۱۰۰٪ چرم طبیعی گاوی درجه‌یک با آستر جیر",
+      "specs": [
+        {
+          "label": "برند",
+          "value": "چرم مشهد (MASHAD LEATHER)"
+        },
+        {
+          "label": "دسته‌بندی",
+          "value": "کیف زنانه"
+        },
+        {
+          "label": "جنس و متریال",
+          "value": "۱۰۰٪ چرم طبیعی گاوی درجه‌یک با آستر جیر"
+        },
+        {
+          "label": "رنگ‌بندی موجود",
+          "value": "عسلی کنیاکی، مشکی مات، قهوه‌ای اسپرسو"
+        },
+        {
+          "label": "سایزبندی",
+          "value": "تک سایز"
+        },
+        {
+          "label": "فصل مناسب",
+          "value": "پاییز، زمستان و چهارفصل"
+        },
+        {
+          "label": "تضمین اصالت",
+          "value": "ضمانت اصالت و سلامت فیزیکی دیجی‌استایل"
+        }
+      ],
+      "careInstructions": [],
+      "reviews": [],
+      "questions": [],
+      "soldCount": 62,
+      "viewCount": 1000
+    },
+    {
+      "id": "ds-103",
+      "sku": "DS-1037742",
+      "slug": "ds-103",
+      "title": "کتانی چرم روزمره مینیمال کفی گام مدل ونیز",
+      "brandId": "joooty-jeans",
+      "departmentId": "men",
+      "categoryId": "cat_men_6",
+      "price": 3450000,
+      "originalPrice": 4950000,
+      "discountPercent": 30,
+      "image": "/src/assets/images/product_minimal_sneakers_1796599829897.jpg",
+      "imagePosition": "object-center",
+      "gallery": [
+        "/src/assets/images/product_minimal_sneakers_1796599829897.jpg"
+      ],
+      "colors": [
+        {
+          "name": "شیری استخوانی",
+          "hex": "#EFECE6"
+        },
+        {
+          "name": "سفید خالص",
+          "hex": "#F9F9F9"
+        }
+      ],
+      "sizes": [
+        "۴۰",
+        "۴۱",
+        "۴۲",
+        "۴۳",
+        "۴۴"
+      ],
+      "sizeChartType": "shoes",
+      "isShegeftAviz": true,
+      "isNew": true,
+      "isDesigner": false,
+      "remainingStock": 6,
+      "seller": "دیجی‌استایل",
+      "rating": 4.6,
+      "fitMatchPercent": 88,
+      "description": "کتانی روزمره با رویه چرم نرم و جزئیات جیر طبیعی روی پنجه و پاشنه، همراه با زیره لاستیکی مقاوم برای پیاده‌روی طولانی.",
+      "material": "رویه چرم طبیعی و جیر، کفی طبی تنفس‌پذیر",
+      "specs": [
+        {
+          "label": "برند",
+          "value": "جوتی جینز (JOOOTY JEANS)"
+        },
+        {
+          "label": "دسته‌بندی",
+          "value": "کفش و کتانی"
+        },
+        {
+          "label": "جنس و متریال",
+          "value": "رویه چرم طبیعی و جیر، کفی طبی تنفس‌پذیر"
+        },
+        {
+          "label": "رنگ‌بندی موجود",
+          "value": "شیری استخوانی، سفید خالص"
+        },
+        {
+          "label": "سایزبندی",
+          "value": "۴۰ / ۴۱ / ۴۲ / ۴۳ / ۴۴"
+        },
+        {
+          "label": "فصل مناسب",
+          "value": "پاییز، زمستان و چهارفصل"
+        },
+        {
+          "label": "تضمین اصالت",
+          "value": "ضمانت اصالت و سلامت فیزیکی دیجی‌استایل"
+        }
+      ],
+      "careInstructions": [],
+      "reviews": [],
+      "questions": [],
+      "soldCount": 62,
+      "viewCount": 600
+    },
+    {
+      "id": "ds-104",
+      "sku": "DS-1045519",
+      "slug": "ds-104",
+      "title": "ست ادو پرفیوم تِرا و سرم درخشان‌کننده پوست اورا",
+      "brandId": "aura-cosmetics",
+      "departmentId": "beauty",
+      "categoryId": "cat_beauty_13",
+      "price": 3890000,
+      "originalPrice": 5400000,
+      "discountPercent": 28,
+      "image": "/src/assets/images/product_luxury_perfume_1796599831118.jpg",
+      "imagePosition": "object-center",
+      "gallery": [
+        "/src/assets/images/product_luxury_perfume_1796599831118.jpg"
+      ],
+      "colors": [
+        {
+          "name": "پکیج ۹۰ و ۵۰ میل",
+          "hex": "#6E421F"
+        }
+      ],
+      "sizes": [
+        "ست کامل"
+      ],
+      "sizeChartType": "onesize",
+      "isShegeftAviz": true,
+      "isNew": true,
+      "isDesigner": false,
+      "remainingStock": 5,
+      "seller": "دیجی‌استایل",
+      "rating": 4.8,
+      "fitMatchPercent": 94,
+      "description": "ترکیب ادو پرفیوم گرم و چوبی با نت‌های کهربا و چوب سدر در کنار سرم تخصصی آبرسان و روشن‌کننده حاوی نیاسینامید و هیالورونیک اسید.",
+      "material": "فرمولاسیون وگان، بدون پارابن، مناسب انواع پوست",
+      "specs": [
+        {
+          "label": "برند",
+          "value": "اورا کازمتیکس (AURA COSMETICS)"
+        },
+        {
+          "label": "دسته‌بندی",
+          "value": "عطر و مراقبت پوست"
+        },
+        {
+          "label": "جنس و متریال",
+          "value": "فرمولاسیون وگان، بدون پارابن، مناسب انواع پوست"
+        },
+        {
+          "label": "رنگ‌بندی موجود",
+          "value": "پکیج ۹۰ و ۵۰ میل"
+        },
+        {
+          "label": "سایزبندی",
+          "value": "ست کامل"
+        },
+        {
+          "label": "فصل مناسب",
+          "value": "پاییز، زمستان و چهارفصل"
+        },
+        {
+          "label": "تضمین اصالت",
+          "value": "ضمانت اصالت و سلامت فیزیکی دیجی‌استایل"
+        }
+      ],
+      "careInstructions": [],
+      "reviews": [],
+      "questions": [],
+      "soldCount": 62,
+      "viewCount": 500
+    },
+    {
+      "id": "ds-105",
+      "sku": "DS-1052210",
+      "slug": "ds-105",
+      "title": "پالتو بلند پشمی اورسایز زنانه مدل گالری",
+      "brandId": "dorsa",
+      "departmentId": "women",
+      "categoryId": "cat_women_1",
+      "price": 7850000,
+      "originalPrice": 9800000,
+      "discountPercent": 20,
+      "image": "/src/assets/images/hero_autumn_editorial_1796599824145.jpg",
+      "imagePosition": "object-[26%_18%]",
+      "gallery": [
+        "/src/assets/images/hero_autumn_editorial_1796599824145.jpg",
+        "/src/assets/images/product_trench_coat_1796599828272.jpg"
+      ],
+      "colors": [
+        {
+          "name": "شتری گرم",
+          "hex": "#B78A5B"
+        },
+        {
+          "name": "مشکی کلاسیک",
+          "hex": "#171717"
+        }
+      ],
+      "sizes": [
+        "۳۶",
+        "۳۸",
+        "۴۰",
+        "۴۲"
+      ],
+      "sizeChartType": "apparel",
+      "isShegeftAviz": true,
+      "isNew": false,
+      "isDesigner": true,
+      "remainingStock": 2,
+      "seller": "خانه مد درسا",
+      "rating": 4.9,
+      "fitMatchPercent": 92,
+      "description": "پالتو بلند با یقه انگلیسی پهن و ایستایی معماری از فوتر پشمی سبک، طراحی‌شده برای هماهنگی کامل با بافت‌های کرم و شلوارهای تیره.",
+      "material": "۷۵٪ پشم مرینو، ۲۵٪ کشمیر و پلی‌آمید",
+      "specs": [
+        {
+          "label": "برند",
+          "value": "درسا (DORSA)"
+        },
+        {
+          "label": "دسته‌بندی",
+          "value": "پالتو و بارانی"
+        },
+        {
+          "label": "جنس و متریال",
+          "value": "۷۵٪ پشم مرینو، ۲۵٪ کشمیر و پلی‌آمید"
+        },
+        {
+          "label": "رنگ‌بندی موجود",
+          "value": "شتری گرم، مشکی کلاسیک"
+        },
+        {
+          "label": "سایزبندی",
+          "value": "۳۶ / ۳۸ / ۴۰ / ۴۲"
+        },
+        {
+          "label": "فصل مناسب",
+          "value": "پاییز، زمستان و چهارفصل"
+        },
+        {
+          "label": "تضمین اصالت",
+          "value": "ضمانت اصالت و سلامت فیزیکی دیجی‌استایل"
+        }
+      ],
+      "careInstructions": [],
+      "reviews": [],
+      "questions": [],
+      "soldCount": 62,
+      "viewCount": 500
+    },
+    {
+      "id": "ds-106",
+      "sku": "DS-1068831",
+      "slug": "ds-106",
+      "title": "پالتو رسمی فوتر مردانه مدل برلین",
+      "brandId": "body-spinner",
+      "departmentId": "men",
+      "categoryId": "cat_men_5",
+      "price": 6950000,
+      "originalPrice": 8900000,
+      "discountPercent": 22,
+      "image": "/src/assets/images/hero_mens_collection_1796599826527.jpg",
+      "imagePosition": "object-[24%_15%]",
+      "gallery": [
+        "/src/assets/images/hero_mens_collection_1796599826527.jpg"
+      ],
+      "colors": [
+        {
+          "name": "ذغالی ملانژ",
+          "hex": "#3D3F43"
+        },
+        {
+          "name": "سرمه‌ای",
+          "hex": "#1F2A3E"
+        }
+      ],
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "sizeChartType": "apparel",
+      "isShegeftAviz": true,
+      "isNew": true,
+      "isDesigner": false,
+      "remainingStock": 5,
+      "seller": "فروشگاه رسمی بادی اسپینر",
+      "rating": 4.7,
+      "fitMatchPercent": 89,
+      "description": "پالتو نیمه‌بلند مردانه با برش اسلیم‌فیت استاندارد، آسترکشی کامل و دکمه‌های شاخ طبیعی، ایده‌آل برای موقعیت‌های رسمی و نیمه‌رسمی.",
+      "material": "۷۰٪ پشم طبیعی، ۳۰٪ ویسکوز با آستر ساتن",
+      "specs": [
+        {
+          "label": "برند",
+          "value": "بادی اسپینر (BODY SPINNER)"
+        },
+        {
+          "label": "دسته‌بندی",
+          "value": "پالتو و کت مردانه"
+        },
+        {
+          "label": "جنس و متریال",
+          "value": "۷۰٪ پشم طبیعی، ۳۰٪ ویسکوز با آستر ساتن"
+        },
+        {
+          "label": "رنگ‌بندی موجود",
+          "value": "ذغالی ملانژ، سرمه‌ای"
+        },
+        {
+          "label": "سایزبندی",
+          "value": "M / L / XL / XXL"
+        },
+        {
+          "label": "فصل مناسب",
+          "value": "پاییز، زمستان و چهارفصل"
+        },
+        {
+          "label": "تضمین اصالت",
+          "value": "ضمانت اصالت و سلامت فیزیکی دیجی‌استایل"
+        }
+      ],
+      "careInstructions": [],
+      "reviews": [],
+      "questions": [],
+      "soldCount": 62,
+      "viewCount": 500
+    },
+    {
+      "id": "ds-107",
+      "sku": "DS-1071190",
+      "slug": "ds-107",
+      "title": "کتانی چرم کودک و نوجوان کفی ضدلغزش مدل کلاود",
+      "brandId": "maral-leather",
+      "departmentId": "kids",
+      "categoryId": "cat_kids_10",
+      "price": 1980000,
+      "originalPrice": 2450000,
+      "discountPercent": 19,
+      "image": "/src/assets/images/product_minimal_sneakers_1796599829897.jpg",
+      "imagePosition": "object-bottom",
+      "gallery": [
+        "/src/assets/images/product_minimal_sneakers_1796599829897.jpg"
+      ],
+      "colors": [
+        {
+          "name": "سفید کرم",
+          "hex": "#F1EEE8"
+        },
+        {
+          "name": "بژ روشن",
+          "hex": "#D8CBB8"
+        }
+      ],
+      "sizes": [
+        "۳۲",
+        "۳۴",
+        "۳۵",
+        "۳۶",
+        "۳۷"
+      ],
+      "sizeChartType": "shoes",
+      "isShegeftAviz": false,
+      "isNew": true,
+      "isDesigner": false,
+      "remainingStock": 12,
+      "seller": "مارال چرم",
+      "rating": 4.6,
+      "fitMatchPercent": 90,
+      "description": "طراحی ارگونومیک ویژه رشد پای کودک با وزن بسیار سبک، بندهای محکم و کفی نرم ضدلغزش برای استفاده روزمره و مدرسه.",
+      "material": "چرم نرم ضدحساسیت با کفی انعطاف‌پذیر",
+      "specs": [
+        {
+          "label": "برند",
+          "value": "مارال چرم (MARAL LEATHER)"
+        },
+        {
+          "label": "دسته‌بندی",
+          "value": "کفش بچه‌گانه"
+        },
+        {
+          "label": "جنس و متریال",
+          "value": "چرم نرم ضدحساسیت با کفی انعطاف‌پذیر"
+        },
+        {
+          "label": "رنگ‌بندی موجود",
+          "value": "سفید کرم، بژ روشن"
+        },
+        {
+          "label": "سایزبندی",
+          "value": "۳۲ / ۳۴ / ۳۵ / ۳۶ / ۳۷"
+        },
+        {
+          "label": "فصل مناسب",
+          "value": "پاییز، زمستان و چهارفصل"
+        },
+        {
+          "label": "تضمین اصالت",
+          "value": "ضمانت اصالت و سلامت فیزیکی دیجی‌استایل"
+        }
+      ],
+      "careInstructions": [],
+      "reviews": [],
+      "questions": [],
+      "soldCount": 62,
+      "viewCount": 300
+    },
+    {
+      "id": "ds-108",
+      "sku": "DS-1084432",
+      "slug": "ds-108",
+      "title": "سرم تخصصی رِزیلیِنس آبرسان و شفاف‌کننده ۵۰ میل",
+      "brandId": "aura-cosmetics",
+      "departmentId": "beauty",
+      "categoryId": "cat_beauty_14",
+      "price": 1640000,
+      "originalPrice": null,
+      "discountPercent": 0,
+      "image": "/src/assets/images/product_luxury_perfume_1796599831118.jpg",
+      "imagePosition": "object-[80%_55%]",
+      "gallery": [
+        "/src/assets/images/product_luxury_perfume_1796599831118.jpg"
+      ],
+      "colors": [
+        {
+          "name": "۵۰ میلی‌لیتر",
+          "hex": "#E5D3B8"
+        }
+      ],
+      "sizes": [
+        "۵۰ میل"
+      ],
+      "sizeChartType": "onesize",
+      "isShegeftAviz": false,
+      "isNew": true,
+      "isDesigner": false,
+      "remainingStock": 12,
+      "seller": "دیجی‌استایل",
+      "rating": 4.8,
+      "fitMatchPercent": 96,
+      "description": "سرم سبک با جذب فوری جهت تقویت سد دفاعی پوست، کاهش کدری و ایجاد لطافت ماندگار در طول روز.",
+      "material": "حاوی سرامید، هیالورونیک اسید و ویتامین E",
+      "specs": [
+        {
+          "label": "برند",
+          "value": "اورا کازمتیکس (AURA SKINCARE)"
+        },
+        {
+          "label": "دسته‌بندی",
+          "value": "مراقبت پوست"
+        },
+        {
+          "label": "جنس و متریال",
+          "value": "حاوی سرامید، هیالورونیک اسید و ویتامین E"
+        },
+        {
+          "label": "رنگ‌بندی موجود",
+          "value": "۵۰ میلی‌لیتر"
+        },
+        {
+          "label": "سایزبندی",
+          "value": "۵۰ میل"
+        },
+        {
+          "label": "فصل مناسب",
+          "value": "پاییز، زمستان و چهارفصل"
+        },
+        {
+          "label": "تضمین اصالت",
+          "value": "ضمانت اصالت و سلامت فیزیکی دیجی‌استایل"
+        }
+      ],
+      "careInstructions": [],
+      "reviews": [],
+      "questions": [],
+      "soldCount": 62,
+      "viewCount": 500
+    },
+    {
+      "id": "ds-109",
+      "sku": "DS-1093005",
+      "slug": "ds-109",
+      "title": "کیف اداری کلاسیک چرم طبیعی مدل سورن",
+      "brandId": "novin-leather",
+      "departmentId": "men",
+      "categoryId": "cat_men_7",
+      "price": 5850000,
+      "originalPrice": null,
+      "discountPercent": 0,
+      "image": "/src/assets/images/product_leather_bag_1796599827558.jpg",
+      "imagePosition": "object-center",
+      "gallery": [
+        "/src/assets/images/product_leather_bag_1796599827558.jpg"
+      ],
+      "colors": [
+        {
+          "name": "عسلی تیره",
+          "hex": "#8A4820"
+        },
+        {
+          "name": "مشکی",
+          "hex": "#151515"
+        }
+      ],
+      "sizes": [
+        "تک سایز"
+      ],
+      "sizeChartType": "onesize",
+      "isShegeftAviz": false,
+      "isNew": false,
+      "isDesigner": true,
+      "remainingStock": 12,
+      "seller": "فروشگاه رسمی نوین چرم",
+      "rating": 4.8,
+      "fitMatchPercent": 93,
+      "description": "کیف دستی رسمی و اداری دوخته‌شده با دست از چرم طبیعی، مقاوم در برابر خط و خش با طراحی کم‌حجم و کاربردی.",
+      "material": "۱۰۰٪ چرم طبیعی گاوی و قفل فلزی ضدزنگ",
+      "specs": [
+        {
+          "label": "برند",
+          "value": "نوین چرم (NOVIN LEATHER)"
+        },
+        {
+          "label": "دسته‌بندی",
+          "value": "کیف و اکسسوری مردانه"
+        },
+        {
+          "label": "جنس و متریال",
+          "value": "۱۰۰٪ چرم طبیعی گاوی و قفل فلزی ضدزنگ"
+        },
+        {
+          "label": "رنگ‌بندی موجود",
+          "value": "عسلی تیره، مشکی"
+        },
+        {
+          "label": "سایزبندی",
+          "value": "تک سایز"
+        },
+        {
+          "label": "فصل مناسب",
+          "value": "پاییز، زمستان و چهارفصل"
+        },
+        {
+          "label": "تضمین اصالت",
+          "value": "ضمانت اصالت و سلامت فیزیکی دیجی‌استایل"
+        }
+      ],
+      "careInstructions": [],
+      "reviews": [],
+      "questions": [],
+      "soldCount": 62,
+      "viewCount": 300
+    },
+    {
+      "id": "ds-110",
+      "sku": "DS-1109921",
+      "slug": "ds-110",
+      "title": "بارانی میدی سبک بچه‌گانه ضدآب مدل بهار",
+      "brandId": "sarak",
+      "departmentId": "kids",
+      "categoryId": "cat_kids_9",
+      "price": 2390000,
+      "originalPrice": null,
+      "discountPercent": 0,
+      "image": "/src/assets/images/product_trench_coat_1796599828272.jpg",
+      "imagePosition": "object-[50%_28%]",
+      "gallery": [
+        "/src/assets/images/product_trench_coat_1796599828272.jpg"
+      ],
+      "colors": [
+        {
+          "name": "بژ کلاسیک",
+          "hex": "#D8C7B1"
+        }
+      ],
+      "sizes": [
+        "۶ تا ۸ سال",
+        "۸ تا ۱۰ سال",
+        "۱۰ تا ۱۲ سال"
+      ],
+      "sizeChartType": "apparel",
+      "isShegeftAviz": false,
+      "isNew": true,
+      "isDesigner": false,
+      "remainingStock": 12,
+      "seller": "فروشگاه رسمی سارک",
+      "rating": 4.7,
+      "fitMatchPercent": 87,
+      "description": "بارانی سبک و نرم برای روزهای بارانی پاییز، دارای آستر نخی ضدتعریق و دکمه‌های باکیفیت.",
+      "material": "پنبه کتان نرم ضدآب با آستر ۱۰۰٪ نخ",
+      "specs": [
+        {
+          "label": "برند",
+          "value": "سارک (SARAK KIDS)"
+        },
+        {
+          "label": "دسته‌بندی",
+          "value": "پوشاک بچه‌گانه"
+        },
+        {
+          "label": "جنس و متریال",
+          "value": "پنبه کتان نرم ضدآب با آستر ۱۰۰٪ نخ"
+        },
+        {
+          "label": "رنگ‌بندی موجود",
+          "value": "بژ کلاسیک"
+        },
+        {
+          "label": "سایزبندی",
+          "value": "۶ تا ۸ سال / ۸ تا ۱۰ سال / ۱۰ تا ۱۲ سال"
+        },
+        {
+          "label": "فصل مناسب",
+          "value": "پاییز، زمستان و چهارفصل"
+        },
+        {
+          "label": "تضمین اصالت",
+          "value": "ضمانت اصالت و سلامت فیزیکی دیجی‌استایل"
+        }
+      ],
+      "careInstructions": [],
+      "reviews": [],
+      "questions": [],
+      "soldCount": 62,
+      "viewCount": 800
+    }
+  ],
+  "heroSlides": [
+    {
+      "id": "autumn-winter",
+      "eyebrow": "کالکشن پاییز و زمستان ۱۴۰۵",
+      "title": "مینیمالیسم در استایل روزمره",
+      "subtitle": "پالتوهای پشمی، ترنچ‌کت‌های کلاسیک و چرم طبیعی از برترین برندهای ایرانی و بین‌المللی.",
+      "ctaLabel": "مشاهده کالکشن زنانه",
+      "image": "/src/assets/images/hero_autumn_editorial_1796599824145.jpg",
+      "filterDepartment": "women",
+      "theme": "light"
+    },
+    {
+      "id": "mens-tailoring",
+      "eyebrow": "استایل رسمی و اسمارت کژوال",
+      "title": "برش‌های دقیق، وقار ماندگار",
+      "subtitle": "گزیده‌ای از پالتوها، بافت‌های مرینو و کفش‌های چرم و ورزشی با ضمانت اصالت کالا.",
+      "ctaLabel": "خرید پوشاک مردانه",
+      "image": "/src/assets/images/hero_mens_collection_1796599826527.jpg",
+      "filterDepartment": "men",
+      "theme": "warm"
+    },
+    {
+      "id": "shegeft-sale",
+      "eyebrow": "حراج استایل دیجی‌استایل",
+      "title": "تا ۴۰ درصد تخفیف شگفت‌آویز",
+      "subtitle": "فرصت محدود برای انتخاب کیف، کفش، پوشاک فصل و عطرهای منتخب با ارسال سریع.",
+      "ctaLabel": "مشاهده پیشنهادهای شگفت‌آویز",
+      "image": "/src/assets/images/hero_autumn_editorial_1796599824145.jpg",
+      "filterDepartment": "sale",
+      "theme": "light"
+    }
+  ],
+  "megaMenus": {
+    "women": {
+      "label": "زنانه",
+      "department": "women",
+      "columns": [
+        {
+          "heading": "پوشاک زنانه",
+          "items": [
+            {
+              "label": "پالتو و بارانی",
+              "query": "پالتو"
+            },
+            {
+              "label": "مانتو و کفتان",
+              "query": "ترنچ"
+            },
+            {
+              "label": "بافت و پلیور",
+              "query": "بافت"
+            },
+            {
+              "label": "شلوار و دامن",
+              "query": "شلوار"
+            }
+          ]
+        },
+        {
+          "heading": "کیف و کفش زنانه",
+          "items": [
+            {
+              "label": "کیف دوشی و دستی چرم",
+              "query": "کیف"
+            },
+            {
+              "label": "کفش رانینگ و ورزشی",
+              "query": "رانینگ"
+            },
+            {
+              "label": "کتانی روزمره و مینیمال",
+              "query": "کتانی"
+            },
+            {
+              "label": "کفش لوفر و رسمی",
+              "query": "کفش"
+            }
+          ]
+        },
+        {
+          "heading": "برندهای منتخب زنانه",
+          "items": [
+            {
+              "label": "آدیداس",
+              "query": "آدیداس"
+            },
+            {
+              "label": "چرم مشهد",
+              "query": "چرم مشهد"
+            },
+            {
+              "label": "سارک",
+              "query": "سارک"
+            },
+            {
+              "label": "درسا",
+              "query": "درسا"
+            }
+          ]
+        }
+      ],
+      "featured": {
+        "title": "کالکشن بارانی و پالتو",
+        "subtitle": "انتخاب طراحان ایرانی برای روزهای خنک",
+        "image": "/src/assets/images/product_trench_coat_1796599828272.jpg",
+        "cta": "مشاهده همه"
+      }
+    },
+    "men": {
+      "label": "مردانه",
+      "department": "men",
+      "columns": [
+        {
+          "heading": "پوشاک مردانه",
+          "items": [
+            {
+              "label": "پالتو و کاپشن پشمی",
+              "query": "پالتو"
+            },
+            {
+              "label": "پلیور و یقه اسکی",
+              "query": "پالتو"
+            },
+            {
+              "label": "پیراهن رسمی و کژوال",
+              "query": "مردانه"
+            },
+            {
+              "label": "شلوار پارچه‌ای و کتان",
+              "query": "مردانه"
+            }
+          ]
+        },
+        {
+          "heading": "کفش و اکسسوری مردانه",
+          "items": [
+            {
+              "label": "کفش رانینگ آدیداس",
+              "query": "آدیداس"
+            },
+            {
+              "label": "کتانی چرم سفید",
+              "query": "کتانی"
+            },
+            {
+              "label": "کیف اداری و چرم",
+              "query": "کیف"
+            },
+            {
+              "label": "کمربند و کیف پول",
+              "query": "چرم"
+            }
+          ]
+        },
+        {
+          "heading": "برندهای محبوب مردانه",
+          "items": [
+            {
+              "label": "آدیداس",
+              "query": "آدیداس"
+            },
+            {
+              "label": "بادی اسپینر",
+              "query": "بادی اسپینر"
+            },
+            {
+              "label": "نوین چرم",
+              "query": "نوین چرم"
+            },
+            {
+              "label": "جوتی جینز",
+              "query": "جوتی جینز"
+            }
+          ]
+        }
+      ],
+      "featured": {
+        "title": "استایل رسمی پاییزی",
+        "subtitle": "ترکیب کلاسیک پالتو ذغالی و بافت کرم",
+        "image": "/src/assets/images/hero_mens_collection_1796599826527.jpg",
+        "cta": "مشاهده کالکشن"
+      }
+    },
+    "kids": {
+      "label": "بچه‌گانه",
+      "department": "kids",
+      "columns": [
+        {
+          "heading": "دخترانه و پسرانه",
+          "items": [
+            {
+              "label": "کاپشن و بارانی کودک",
+              "query": "کودک"
+            },
+            {
+              "label": "کتانی راحت روزمره",
+              "query": "کتانی"
+            },
+            {
+              "label": "سویشرت و بافت نرم",
+              "query": "کودک"
+            },
+            {
+              "label": "کوله‌پشتی و اکسسوری",
+              "query": "کیف"
+            }
+          ]
+        },
+        {
+          "heading": "بر اساس رده سنی",
+          "items": [
+            {
+              "label": "نوزاد تا ۲ سال",
+              "query": "کودک"
+            },
+            {
+              "label": "۳ تا ۸ سال",
+              "query": "کودک"
+            },
+            {
+              "label": "نوجوان ۹ تا ۱۴ سال",
+              "query": "کودک"
+            }
+          ]
+        }
+      ],
+      "featured": {
+        "title": "راحتی و کیفیت برای کودکان",
+        "subtitle": "الیاف طبیعی ضدحساسیت برای فصل تازه",
+        "image": "/src/assets/images/product_minimal_sneakers_1796599829897.jpg",
+        "cta": "خرید بچه‌گانه"
+      }
+    },
+    "beauty": {
+      "label": "زیبایی و سلامت",
+      "department": "beauty",
+      "columns": [
+        {
+          "heading": "عطر و ادکلن",
+          "items": [
+            {
+              "label": "ادو پرفیوم زنانه",
+              "query": "عطر"
+            },
+            {
+              "label": "ادو پرفیوم مردانه",
+              "query": "عطر"
+            },
+            {
+              "label": "عطرهای نیش و چوبی",
+              "query": "عطر"
+            }
+          ]
+        },
+        {
+          "heading": "مراقبت از پوست",
+          "items": [
+            {
+              "label": "سرم‌های آبرسان و درخشان‌کننده",
+              "query": "سرم"
+            },
+            {
+              "label": "کرم ضدآفتاب و مرطوب‌کننده",
+              "query": "پوست"
+            },
+            {
+              "label": "پاک‌کننده و تونر صورت",
+              "query": "پوست"
+            }
+          ]
+        }
+      ],
+      "featured": {
+        "title": "روتین درخشش و رایحه‌های گرم",
+        "subtitle": "منتخب برندهای اصیل آرایشی و عطرسازی",
+        "image": "/src/assets/images/product_luxury_perfume_1796599831118.jpg",
+        "cta": "مشاهده زیبایی و سلامت"
+      }
+    }
+  }
+}
