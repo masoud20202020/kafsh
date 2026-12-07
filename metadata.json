@@ -1,0 +1,6 @@
+{
+  "name": "دیجی‌استایل | فروشگاه آنلاین مد و لباس",
+  "description": "فروشگاه آنلاین مد، پوشاک، کیف، کفش، اکسسوری و زیبایی دیجی‌استایل — خرید از برترین برندهای ایرانی و بین‌المللی.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ds-bg: #ffffff;
+    --ds-surface: #f6f6f6;
+    --ds-surface-muted: #fafafa;
+    --ds-ink: #111111;
+    --ds-ink-muted: #666666;
+    --ds-border: #e8e8e8;
+    --ds-accent: #f04d7d;
+    --ds-accent-hover: #d83b6a;
+  }
+
+  html {
+    font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    color: var(--ds-ink);
+    background-color: var(--ds-bg);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+.font-latin {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.tabular-fa {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide horizontal scrollbar on curated carousels while retaining touch/wheel scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
