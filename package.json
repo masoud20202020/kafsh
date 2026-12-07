@@ -1,7 +1,7 @@
 {
-  "name": "react-example",
+  "name": "digistyle-kafsh",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",
@@ -14,7 +14,8 @@
     "db:reset": "node scripts/reset-db.mjs",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "smoke": "node scripts/smoke-test.mjs"
+    "smoke": "node scripts/smoke-test.mjs",
+    "test": "node scripts/smoke-test.mjs && node scripts/render-test.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

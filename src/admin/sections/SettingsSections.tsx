@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Save, RefreshCw, ShieldCheck, Trash2, Plus, Mail, PhoneCall, History } from 'lucide-react';
+import { Save, RefreshCw, ShieldCheck, Trash2, Plus, Mail } from 'lucide-react';
 import { ApiAdmin, ROLE_LABELS, api } from '../../lib/api';
 import { toPersianDigits } from '../../data/catalog';
 import {
@@ -591,5 +591,3 @@ export function AdminsSection() {
   );
 }
 
-export const AuditIcon = History;
-export const PhoneIcon = PhoneCall;

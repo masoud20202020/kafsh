@@ -9,8 +9,40 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const outfile = path.resolve('.tmp-render.mjs');
+// Temporary probe entry (kept out of the repo).
+const probePath = path.resolve('.tmp-render-probe.tsx');
+fs.writeFileSync(
+  probePath,
+  `import { renderToString } from 'react-dom/server';
+import App from './src/App';
+
+export async function renderRoutes() {
+  const routes: [string, string][] = [
+    ['home', ''],
+    ['products', '#/products'],
+    ['product detail', '#/product/23316217'],
+    ['info (faq)', '#/faq'],
+    ['account (guest gate)', '#/account/dashboard'],
+    ['admin (login gate)', '#/admin/dashboard'],
+  ];
+  const results: Record<string, { ok: boolean; bytes?: number; error?: string }> = {};
+  for (const [label, hash] of routes) {
+    (window as unknown as { location: { hash: string } }).location.hash = hash;
+    try {
+      const html = renderToString(<App />);
+      results[label] = { ok: html.length > 200, bytes: html.length };
+    } catch (err) {
+      results[label] = { ok: false, error: err instanceof Error ? \`\${err.name}: \${err.message}\` : String(err) };
+    }
+  }
+  return results;
+}
+`,
+  'utf8'
+);
+
 await build({
-  entryPoints: ['src/renderProbe.tsx'],
+  entryPoints: [probePath],
   bundle: true,
   format: 'esm',
   platform: 'node',
@@ -64,6 +96,7 @@ const { renderRoutes } = await import(`${outfile}?t=${Date.now()}`);
 const results = await renderRoutes();
 
 fs.rmSync(outfile, { force: true });
+fs.rmSync(probePath, { force: true });
 
 let failed = 0;
 for (const [route, outcome] of Object.entries(results)) {

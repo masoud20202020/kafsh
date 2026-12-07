@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useMemo, useState } from 'react';
-import { X, Search, ChevronDown, Loader2, Inbox } from 'lucide-react';
+import { X, Search, Loader2, Inbox } from 'lucide-react';
 import { toPersianDigits } from '../data/catalog';
 
 export const cx = (...classes: (string | false | null | undefined)[]) =>
@@ -504,39 +504,6 @@ export function TabBar({
           )}
         </button>
       ))}
-    </div>
-  );
-}
-
-export function Dropdown({
-  label,
-  children,
-}: {
-  label: ReactNode;
-  children: ReactNode;
-}) {
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    if (!open) return;
-    const close = () => setOpen(false);
-    window.addEventListener('click', close);
-    return () => window.removeEventListener('click', close);
-  }, [open]);
-  return (
-    <div className="relative" onClick={(event) => event.stopPropagation()}>
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        className="flex items-center gap-1 text-[12px] text-[#444444] hover:text-[#111111] cursor-pointer"
-      >
-        {label}
-        <ChevronDown className="w-3 h-3" />
-      </button>
-      {open && (
-        <div className="absolute left-0 top-full mt-1 bg-white border border-[#EAEAEA] shadow-lg z-40 min-w-[140px] py-1">
-          {children}
-        </div>
-      )}
     </div>
   );
 }
